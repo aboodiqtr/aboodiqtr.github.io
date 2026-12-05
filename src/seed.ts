@@ -8,7 +8,7 @@ export async function seedExample(app: BusinessLayer): Promise<void> {
     fullName: "Abdulrahman Yahya",
     headline: "Full-Stack & Mobile Developer",
     bio:
-      "Software Development student at Istanbul Aydın University (3rd year, GPA 3.31) who ships real products: " +
+      "Software Development student at Istanbul Aydın University (3rd year) who ships real products: " +
       "a double-entry accounting & POS system, a cross-platform budget app, an AI assistant and a habit-to-savings tracker. " +
       "I care about clean architecture, user-centered interfaces and solving real problems. Fluent in Arabic and English.",
     location: "Istanbul, Turkey / Doha, Qatar",
@@ -16,8 +16,6 @@ export async function seedExample(app: BusinessLayer): Promise<void> {
     availableForWork: true,
     highlights: [
       { value: "4", label: "Products shipped end-to-end" },
-      { value: "3.31", label: "University GPA · IAU" },
-      { value: "97.81%", label: "High school grade · Distinction" },
       { value: "3", label: "Languages · AR, EN, TR" },
     ],
     languages: [
@@ -137,7 +135,7 @@ export async function seedExample(app: BusinessLayer): Promise<void> {
     type: "education",
     location: "Istanbul, Turkey / Doha, Qatar",
     startDate: new Date("2023-09-01"),
-    description: "Currently in 3rd year. Cumulative GPA 3.31 / 4.00.",
+    description: "Currently in 3rd year.",
     highlights: ["OOP & software design", "Database design", "Web & mobile development"],
   });
 
@@ -148,7 +146,7 @@ export async function seedExample(app: BusinessLayer): Promise<void> {
     location: "Qatar",
     startDate: new Date("2010-09-01"),
     endDate: new Date("2023-06-01"),
-    description: "Final grade 97.81% (Distinction).",
+    description: "",
     highlights: [],
   });
 }
