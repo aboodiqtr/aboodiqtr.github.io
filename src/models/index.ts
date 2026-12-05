@@ -15,7 +15,7 @@ export interface Profile {
   resumeUrl?: string;
   availableForWork: boolean;
   socialLinks: SocialLink[];
-  /** Big numbers shown under the hero, e.g. { value: "3.31", label: "University GPA" }. */
+  /** Big numbers shown under the hero, e.g. { value: "4", label: "Products shipped" }. */
   highlights?: { value: string; label: string }[];
   /** Spoken languages with a 0-100 level for the bars. */
   languages?: { name: string; level: string; percent: number }[];

@@ -101,7 +101,7 @@ function eduEntry(e: Experience, current: boolean): string {
   const years = e.endDate ? `Until ${e.endDate.getFullYear()}` : `${e.startDate.getFullYear()} to present`;
   return `<div class="entry"><span class="marker${current ? " on" : ""}"></span><div>
     <p class="caption-4 quiet">${esc(years)}</p><h3 class="heading-5">${esc(e.organization)}</h3>
-    <p class="body-3 sub">${esc(e.role)}</p><p class="body-6 quiet">${esc(e.description)}${e.location ? " · " + esc(e.location) : ""}</p>
+    <p class="body-3 sub">${esc(e.role)}</p><p class="body-6 quiet">${[e.description, e.location].filter(Boolean).map((t) => esc(t as string)).join(" · ")}</p>
   </div></div>`;
 }
 
@@ -472,7 +472,7 @@ main{padding-top:64px}
 .code .k{color:#c4c4c4}.code .w0{color:#fff}.code .g{color:#9b9b9b}.code .n{color:#c4c4c4}
 
 /* Stats */
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.stats{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:16px}
 .stat{padding:24px;display:flex;flex-direction:column;gap:8px;border-radius:16px}
 
 /* Sections */
@@ -576,7 +576,7 @@ dt{color:var(--muted);align-self:center}dd{overflow-wrap:anywhere}
   .heading-2{font-size:30px;line-height:36px}
   .lb{display:none}
   .stats,.grid2,.grid4{grid-template-columns:minmax(0,1fr)}
-  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stats{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr))}
   .stat .heading-2{font-size:36px;line-height:40px}
   .section{padding-top:80px}.tagline{padding-top:48px}
   .project .body{padding:24px}.cover{height:160px}.cover .idx,.cover .cover-title{left:24px}
