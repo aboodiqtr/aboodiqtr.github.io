@@ -21,7 +21,7 @@ export async function seedExample(app: BusinessLayer): Promise<void> {
     languages: [
       { name: "Arabic", level: "Native", percent: 100 },
       { name: "English", level: "Professional", percent: 80 },
-      { name: "Turkish", level: "A1 · Certified", percent: 20 },
+      { name: "Turkish", level: "A2 · Certified", percent: 35 },
     ],
     socialLinks: [
       { platform: "github", url: "https://github.com/aboodiqtr" },
