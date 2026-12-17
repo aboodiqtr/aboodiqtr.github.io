@@ -335,6 +335,22 @@ article{padding:10px 10px 18px}article .art{border-radius:16px}
 #work article:nth-of-type(2) .art i{width:46%;height:72%;left:27%;top:14%;border-radius:50%;background-image:linear-gradient(35deg,var(--accent-800),var(--accent-200))}
 #work article:nth-of-type(3) .art i{border-radius:10%;width:24%;left:38%;background-image:linear-gradient(160deg,var(--brand-200),var(--brand-900))}
 #work article:nth-of-type(4) .art i{border-radius:30%;width:30%;height:62%;left:35%;top:19%;background-image:linear-gradient(140deg,var(--accent-200),var(--brand-700))}
+/* AS Design UI motion: one orchestrated entrance, then motion only in answer to an action */
+:root{--ease-back:cubic-bezier(.34,1.36,.64,1);--dur-fast:.18s;--dur:.32s;--dur-slow:.9s}
+@keyframes rise{from{opacity:0;transform:translateY(.45em);filter:blur(6px)}}
+.hero>div:first-child>*{animation:rise .8s var(--ease) backwards;animation-delay:calc(var(--n,0)*80ms + 120ms)}
+.hero>div:first-child>:nth-child(2){--n:1}.hero>div:first-child>:nth-child(3){--n:2}.hero>div:first-child>:nth-child(4){--n:3}.hero>div:first-child>:nth-child(5){--n:4}.hero>div:first-child>:nth-child(6){--n:5}
+.hero .window{animation:rise .9s var(--ease) .55s backwards}
+.art i{transition:transform .7s var(--ease),opacity .5s var(--ease)}
+.hero .art i,.hero .art:hover i{transform:translate3d(calc(var(--mx,0)*var(--d,0px)),calc(var(--my,0)*var(--d,0px)),0) var(--pose);transition-delay:calc(var(--j,0)*45ms)}
+html.intro .hero .art i{transform:rotate(0deg) scale(.5);opacity:0}
+/* sections no longer fade in one by one: the entrance is the one moment */
+.reveal{opacity:1;transform:none;transition:none}
+#slider{transition:transform .42s var(--ease-back),width .42s var(--ease)}
+details{interpolate-size:allow-keywords}
+details::details-content{height:0;overflow:clip;transition:height var(--dur) var(--ease),content-visibility var(--dur) allow-discrete}
+details[open]::details-content{height:auto}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
 @keyframes pulse{70%{box-shadow:0 0 0 8px transparent}100%{box-shadow:0 0 0 0 transparent}}
 
 @media(max-width:900px){
@@ -358,9 +374,10 @@ article{padding:10px 10px 18px}article .art{border-radius:16px}
 }
 @media(max-width:365px){header.flex{gap:8px}header .cta{font-size:14px;padding:11px 10px}h1{font-size:12vw}}
 @media(prefers-reduced-motion:reduce){.hero .art:hover i,article:hover .art i,article:focus-within .art i{transform:var(--pose)}}
+@media(prefers-reduced-motion:reduce){html.intro .hero .art i,.hero .art i{transform:var(--pose);opacity:1}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style>
-<body id="top">
+<body id="top"><script>matchMedia("(prefers-reduced-motion: reduce)").matches||document.documentElement.classList.add("intro")</script>
 <a class="skip" href="#main" data-ar="تخطَّ إلى المحتوى">Skip to content</a>
 <div class="top" id="topbar">
 <header class="flex">
@@ -535,7 +552,14 @@ function toast(s){clearTimeout(timer);$('toast').textContent=s;$('toast').hidden
 function setTheme(m){root.dataset.theme=m;const bg=getComputedStyle(root).getPropertyValue('--background').trim();all('meta[name=theme-color]').forEach(x=>x.content=bg);$('theme').setAttribute('aria-label',m==='dark'?t('light'):t('dark'));try{localStorage.setItem('theme',m)}catch{}}
 let saved;try{saved=localStorage.getItem('theme')}catch{}
 setTheme(saved||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))
-$('theme').onclick=()=>setTheme(root.dataset.theme==='dark'?'light':'dark')
+const vt=fn=>reduce||!document.startViewTransition?fn():document.startViewTransition(fn)
+// switching the mode wipes the new theme in as a circle from the button
+$('theme').onclick=e=>{
+ const go=()=>setTheme(root.dataset.theme==='dark'?'light':'dark')
+ if(reduce||!document.startViewTransition)return go()
+ const r=e.currentTarget.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y))
+ document.startViewTransition(go).ready.then(()=>root.animate({clipPath:['circle(0px at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},{duration:650,easing:'cubic-bezier(.22,1,.36,1)',pseudoElement:'::view-transition-new(root)'}))
+}
 
 // language: English is written in the HTML, Arabic sits in data-ar attributes
 const ATTRS=['alt','placeholder','aria-label','src']
@@ -547,7 +571,7 @@ function setLang(l){
  setTheme(root.dataset.theme);slide()
  try{localStorage.setItem('lang',l)}catch{}
 }
-$('lang').onclick=()=>setLang(lang==='ar'?'en':'ar')
+$('lang').onclick=()=>vt(()=>setLang(lang==='ar'?'en':'ar'))
 addEventListener('scroll',()=>$('topbar').classList.toggle('scrolled',scrollY>8),{passive:true})
 
 // sculpted art from the AS Design UI library: 13 layered shapes, one pose per artwork
@@ -579,6 +603,17 @@ all('.tabs button').forEach(b=>b.onclick=()=>{
  all('#work article').forEach(a=>{const show=f==='all'||a.dataset.kind.split(' ').includes(f);a.hidden=!show;a.classList.toggle('featured','featured' in a.dataset&&f==='all');if(show){a.style.animation='none';a.offsetWidth;a.style.animation='';a.style.setProperty('--order',order++)}})
  slide()
 })
+// entrance: the hero shapes gather, then fan out; afterwards they follow the pointer by depth
+all('.hero .art i').forEach((n,j)=>{n.style.setProperty('--j',j);n.style.setProperty('--d',((j-6)*2.2)+'px')})
+requestAnimationFrame(()=>requestAnimationFrame(()=>{root.classList.remove('intro');setTimeout(()=>all('.hero .art i').forEach(n=>n.style.transitionDelay='0s'),1400)}))
+const heroArt=document.querySelector('.hero .art')
+if(heroArt&&!reduce&&matchMedia('(pointer: fine)').matches){
+ heroArt.addEventListener('pointermove',e=>{const r=heroArt.getBoundingClientRect();heroArt.style.setProperty('--mx',((e.clientX-r.left)/r.width-.5)*2);heroArt.style.setProperty('--my',((e.clientY-r.top)/r.height-.5)*2)})
+ heroArt.addEventListener('pointerleave',()=>{heroArt.style.setProperty('--mx',0);heroArt.style.setProperty('--my',0)})
+}
+// filtering moves the cards to their new places
+all('#work article').forEach((a,i)=>a.style.viewTransitionName='card-'+i)
+all('.tabs button').forEach(b=>{const run=b.onclick;b.onclick=()=>vt(run)})
 // remember the project filter in the link (?work=web), as in the library
 all('.tabs button').forEach(b=>b.addEventListener('click',()=>{if(!location.protocol.startsWith('http'))return;const u=new URL(location.href);if(b.dataset.filter==='all')u.searchParams.delete('work');else u.searchParams.set('work',b.dataset.filter);history.replaceState(null,'',u)}))
 const askedWork=new URLSearchParams(location.search).get('work');if(askedWork)all('.tabs button').find(b=>b.dataset.filter===askedWork)?.click()
