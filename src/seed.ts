@@ -5,7 +5,7 @@ import type { SkillLevel } from "./models/index.js";
 
 export async function seedExample(app: BusinessLayer): Promise<void> {
   await app.profile.updateProfile({
-    fullName: "Abdulrahman Yahya",
+    fullName: "Abdulrahman Sharaf Addin",
     headline: "Full-Stack & Mobile Developer",
     bio:
       "Software Development student at Istanbul Aydın University (3rd year) who ships real products: " +
