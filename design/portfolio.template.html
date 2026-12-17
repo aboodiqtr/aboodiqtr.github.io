@@ -205,6 +205,19 @@ details{interpolate-size:allow-keywords}
 details::details-content{height:0;overflow:clip;transition:height var(--dur) var(--ease),content-visibility var(--dur) allow-discrete}
 details[open]::details-content{height:auto}
 ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+/* AS Design UI identity: a dark pixel stage, kinetic type, inverted panels */
+body{overflow-x:clip}
+.hero,[data-ink]{color:var(--text)}
+.hero{position:relative;isolation:isolate;margin:0 calc(50% - 50vw);padding:64px calc(50vw - 50%) 72px;background:var(--background);min-height:min(720px,86vh);align-items:center}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.pixel-slot{min-height:460px}
+.hero h1{font-size:clamp(42px,6.2vw,86px);letter-spacing:-.06em;line-height:.98}
+.kin .w{display:inline-block;white-space:nowrap}.kin .l{display:inline-block;font-variation-settings:'wght' var(--wg,500);transition:font-variation-settings .5s var(--ease)}
+html[lang=ar] .hero h1{font-size:clamp(38px,5.4vw,72px);line-height:1.25}
+.head h2{font-size:clamp(34px,4.6vw,58px);letter-spacing:-.05em;line-height:1}
+.head{border-bottom:1px solid var(--border);padding-bottom:18px}
+@media(min-width:900px){.skills{grid-template-columns:repeat(3,1fr)}.skills>.panel:first-child,.skills>.panel:nth-child(4){grid-column:span 2}}
+@media(max-width:900px){.hero{min-height:auto;padding-top:40px}.pixel-slot{min-height:300px;order:-1}}
 @keyframes pulse{70%{box-shadow:0 0 0 8px transparent}100%{box-shadow:0 0 0 0 transparent}}
 
 @media(max-width:900px){
@@ -249,7 +262,7 @@ details[open]::details-content{height:auto}
 </div>
 
 <main id="main">
-<section class="hero" aria-labelledby="intro">
+<section class="hero" data-theme="dark" aria-labelledby="intro">
  <div>
   <span class="status"><i aria-hidden="true"></i><span data-ar="متاح للتدريب والعمل الحر">Open to internships and freelance work</span></span>
   <h1 id="intro" data-ar="أبني <em>تطبيقات عملية</em> تحل مشكلات حقيقية.">I build <em>practical apps</em> that solve real problems.</h1>
@@ -269,12 +282,8 @@ details[open]::details-content{height:auto}
    <a href="mailto:abdulrahman.sharafaddin1@gmail.com" aria-label="Email" data-ar-aria-label="البريد الإلكتروني"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m22 7-10 6L2 7"/></svg></a>
   </div>
  </div>
- <div class="art" aria-hidden="true">
-  <div class="window">
-   <div class="bar"><span></span><span></span><span></span><em>about-me.ts</em></div>
-   <pre id="code"></pre>
-  </div>
- </div>
+ <div class="pixel-slot" aria-hidden="true"></div>
+ <canvas id="field" aria-hidden="true"></canvas>
 </section>
 
 <div class="stats reveal" role="list">
@@ -289,7 +298,7 @@ details[open]::details-content{height:auto}
   <div class="tabs" role="group" aria-label="Filter projects" data-ar-aria-label="تصفية المشاريع"><span id="slider"></span><button aria-pressed="true" data-filter="all" data-ar="الكل">All</button><button aria-pressed="false" data-filter="web" data-ar="ويب">Web</button><button aria-pressed="false" data-filter="mobile" data-ar="جوال">Mobile</button><button aria-pressed="false" data-filter="ai" data-ar="ذكاء اصطناعي">AI</button></div>
  </div>
  <div class="grid">
-  <article class="featured" data-kind="web">
+  <article class="featured" data-kind="web" data-theme="dark" data-ink>
    <div class="art"><span class="label" data-ar="مميز · مباشر">Featured · Live</span>
     <div class="browser"><div class="chrome"><span></span><span></span><span></span><em>cosmaline-qa.pages.dev</em></div><img src="@@IMG:cosmaline-store@@" data-ar-src="@@IMG:cosmaline-store-ar@@" alt="COSMALINE online store home page: Every salon supply from one shop in Doha" data-ar-alt="الصفحة الرئيسية لمتجر كوزمالين: كل ما يحتاجه صالونك من مورد واحد في الدوحة" loading="lazy"></div>
    </div>
@@ -331,7 +340,7 @@ details[open]::details-content{height:auto}
 <section id="skills" aria-labelledby="skills-title">
  <div class="head reveal"><div><span class="eyebrow" data-ar="المهارات">Skills</span><h2 id="skills-title" data-ar="أدوات أعمل بها">What I work with</h2><p class="lead" data-ar="تطوير ويب متكامل وتطبيقات جوال متعددة المنصات، من تصميم قاعدة البيانات إلى الواجهة التي يلمسها المستخدم.">Full-stack web and cross-platform mobile development, from database design to the interface people tap on.</p></div></div>
  <div class="skills reveal">
-  <div class="panel"><h3><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg></span><span data-ar="لغات البرمجة">Languages</span></h3>
+  <div class="panel" data-theme="dark" data-ink><h3><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg></span><span data-ar="لغات البرمجة">Languages</span></h3>
    <div class="tags"><span class="tag">JavaScript</span><span class="tag">Dart</span><span class="tag">C#</span><span class="tag">Python</span><span class="tag">Java</span><span class="tag">C</span><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">SQL</span></div></div>
   <div class="panel"><h3><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M11 18h2"/></svg></span><span data-ar="الواجهات والجوال">Frontend &amp; mobile</span></h3>
    <div class="tags"><span class="tag">Flutter</span><span class="tag">React</span><span class="tag">React Native</span><span class="tag">Expo</span><span class="tag">Next.js</span><span class="tag">Angular</span><span class="tag">Tailwind</span><span class="tag">Bootstrap</span></div></div>
@@ -369,7 +378,7 @@ details[open]::details-content{height:auto}
  </div>
 </section>
 
-<section id="contact" class="reveal" aria-labelledby="contact-title">
+<section id="contact" class="reveal" data-theme="dark" data-ink aria-labelledby="contact-title">
  <div>
   <span class="eyebrow" data-ar="تواصل">Contact</span>
   <h2 id="contact-title" data-ar="لنبنِ شيئًا معًا">Let's build something together</h2>
@@ -433,20 +442,6 @@ all('.art').forEach((a,i)=>{for(let j=0;j<13;j++){const n=document.createElement
  const poses=['translateX('+k*8+'%) rotate('+(k*10+28)+'deg)','translateX('+k*10+'%) rotate('+k*4+'deg)','rotate('+k*28+'deg) translateX(28%) scale(.78)','translateX('+k*19+'%) translateY('+Math.sin(k*.45)*18+'%) rotate(-22deg)','translateX('+k*7+'%) translateY('+k*-3+'%) rotate('+(k*-12)+'deg)']
  n.style.setProperty('--pose',poses[i%poses.length]);n.style.backgroundColor='var(--brand-'+[300,500,700][j%3]+')';a.prepend(n)}})
 
-// typed code
-const lines=[
- ['c','// about me\n'],
- ['k','const '],['f','developer'],['',' = {\n'],
- ['','  name: '],['s','"Abdulrahman Sharaf Addin"'],['',',\n'],
- ['','  role: '],['s','"Full-Stack & Mobile Developer"'],['',',\n'],
- ['','  basedIn: ['],['s','"Istanbul"'],['',', '],['s','"Doha"'],['','],\n'],
- ['','  stack: ['],['s','"Flutter"'],['',', '],['s','"Node.js"'],['',', '],['s','"PostgreSQL"'],['','],\n'],
- ['','  openToWork: '],['k','true'],['','\n};\n\n'],
- ['f','developer'],['','.'],['f','build'],['','('],['s','"something useful"'],['',');']
-]
-function renderCode(n){let left=n,html='';for(const [cls,txt] of lines){if(left<=0)break;const part=txt.slice(0,left);left-=txt.length;const esc=part.replace(/&/g,'&amp;').replace(/</g,'&lt;');html+=cls?'<span class="'+cls+'">'+esc+'</span>':esc}$('code').innerHTML=html+'<span class="caret"></span>'}
-const total=lines.reduce((s,[,t])=>s+t.length,0)
-if(reduce)renderCode(total);else{let i=0;(function type(){renderCode(i);if(i++<total)setTimeout(type,i<20?40:20+Math.random()*28)})()}
 
 // project filter
 function slide(){const b=document.querySelector('.tabs [aria-pressed=true]');$('slider').style.transform='translateX('+(b.offsetLeft-4)+'px)';$('slider').style.width=b.offsetWidth+'px'}
@@ -468,6 +463,77 @@ if(heroArt&&!reduce&&matchMedia('(pointer: fine)').matches){
 // filtering moves the cards to their new places
 all('#work article').forEach((a,i)=>a.style.viewTransitionName='card-'+i)
 all('.tabs button').forEach(b=>{const run=b.onclick;b.onclick=()=>vt(run)})
+
+// ---------- pixel stage: the AS logo built from pixels, reacting to the pointer ----------
+;(()=>{
+ const hero=document.querySelector('.hero'),cv=$('field'),slot=document.querySelector('.pixel-slot');if(!cv||!slot)return
+ const ctx=cv.getContext('2d'),A=new Path2D('M0 4h4v4h2v2.5h4V13h3v3H0Z'),B=new Path2D('M16 12h-4V8h-2V5.5H6V3H3V0h13Z'),C=new Path2D('M7 7h2v2H7Z')
+ let w,h,cell,dots=[],logo=[],col={},pointer={x:-999,y:-999,t:-1e9},ripples=[],t0=performance.now(),running=false,visible=true
+ const hex=v=>v.trim().replace('#',''),mix=(a,b,k)=>{const pa=a.match(/\w\w/g).map(x=>parseInt(x,16)),pb=b.match(/\w\w/g).map(x=>parseInt(x,16));return 'rgb('+pa.map((v,i)=>Math.round(v+(pb[i]-v)*k)).join(',')+')'}
+ function colors(){const cs=getComputedStyle(hero),g=k=>hex(cs.getPropertyValue(k));col={bg:'#'+g('--background'),dot:g('--gray-800'),glow:g('--brand-300'),a:'#5b63ff',b:'#'+g('--text'),c:'#3d8bff'}}
+ function layout(){
+  colors();const r=hero.getBoundingClientRect(),dpr=Math.min(2,devicePixelRatio||1);w=r.width;h=r.height
+  cv.width=w*dpr;cv.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)
+  cell=w<700?12:16;dots=[];logo=[]
+  for(let y=cell/2;y<h;y+=cell)for(let x=cell/2;x<w;x+=cell)dots.push({x,y})
+  const sr=slot.getBoundingClientRect(),size=Math.min(sr.width,sr.height)*.86,units=16,step=size/(units*2)
+  const ox=sr.left-r.left+(sr.width-size)/2,oy=sr.top-r.top+(sr.height-size)/2,test=document.createElement('canvas').getContext('2d')
+  for(let gy=0;gy<units*2;gy++)for(let gx=0;gx<units*2;gx++){
+   const ux=(gx+.5)/2,uy=(gy+.5)/2,part=test.isPointInPath(C,ux,uy)?'c':test.isPointInPath(A,ux,uy)?'a':test.isPointInPath(B,ux,uy)?'b':null
+   if(!part)continue
+   const tx=ox+gx*step+step/2,ty=oy+gy*step+step/2,ang=Math.random()*Math.PI*2,dist=Math.max(w,h)*.22
+   logo.push({tx,ty,sx:tx+Math.cos(ang)*dist,sy:ty+Math.sin(ang)*dist,part,size:step*.82,delay:300+(gx+(units*2-gy))*14+Math.random()*120})
+  }
+  start()
+ }
+ const ease=x=>1+2.2*Math.pow(x-1,3)+1.2*Math.pow(x-1,2)
+ function frame(now){
+  ctx.fillStyle=col.bg;ctx.fillRect(0,0,w,h)
+  const since=now-pointer.t,active=since<1600,el=now-t0;ripples=ripples.filter(r=>now-r.t<1400);let busy=active||ripples.length>0
+  for(const d of dots){
+   let k=active?Math.max(0,1-Math.hypot(d.x-pointer.x,d.y-pointer.y)/170)*(1-since/1600):0
+   for(const r of ripples){const rad=(now-r.t)*.55,dd=Math.abs(Math.hypot(d.x-r.x,d.y-r.y)-rad);if(dd<26)k=Math.max(k,(1-dd/26)*(1-(now-r.t)/1400))}
+   const s=2+k*(cell*.62);ctx.fillStyle=k>.02?mix(col.dot,col.glow,Math.min(1,k*1.4)):'#'+col.dot;ctx.fillRect(d.x-s/2,d.y-s/2,s,s)
+  }
+  for(const c of logo){
+   const q=reduce?1:Math.min(1,Math.max(0,(el-c.delay)/900));if(q<1)busy=true
+   const e=reduce?1:ease(q);let x=c.sx+(c.tx-c.sx)*e,y=c.sy+(c.ty-c.sy)*e
+   if(active&&!reduce){const dx=x-pointer.x,dy=y-pointer.y,dd=Math.hypot(dx,dy),k=Math.max(0,1-dd/120)*(1-since/1600);x+=dx/(dd||1)*k*14;y+=dy/(dd||1)*k*14}
+   const s=c.size*Math.min(1,q*1.6);ctx.globalAlpha=Math.min(1,q*2);ctx.fillStyle=col[c.part];ctx.fillRect(x-s/2,y-s/2,s,s);ctx.globalAlpha=1
+  }
+  if(busy&&visible&&!reduce)requestAnimationFrame(frame);else running=false
+ }
+ function start(){if(!w||running)return;running=true;requestAnimationFrame(frame)}
+ if(!reduce){
+  hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();pointer={x:e.clientX-r.left,y:e.clientY-r.top,t:performance.now()};start()})
+  hero.addEventListener('pointerdown',e=>{if(e.target.closest('a,button'))return;const r=hero.getBoundingClientRect();ripples.push({x:e.clientX-r.left,y:e.clientY-r.top,t:performance.now()});start()})
+ }
+ new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(visible)start()}).observe(hero)
+ let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(layout,150)})
+ document.fonts.ready.then(layout);layout();window.pixelLayout=()=>requestAnimationFrame(layout)
+})()
+
+// ---------- kinetic headline (English): each letter's weight follows the pointer ----------
+function kinetic(){
+ const h1=$('intro');if(!h1||lang!=='en'||reduce)return
+ h1.classList.add('kin');h1.setAttribute('aria-label',h1.textContent.trim())
+ const walk=node=>{for(const n of [...node.childNodes]){
+  if(n.nodeType===1){walk(n);continue}
+  const frag=document.createDocumentFragment()
+  n.textContent.split(/(\s+)/).forEach(part=>{if(!part)return;if(/^\s+$/.test(part)){frag.append(document.createTextNode(' '));return}
+   const wd=document.createElement('span');wd.className='w';wd.setAttribute('aria-hidden','true');[...part].forEach(ch=>{const l=document.createElement('span');l.className='l';l.textContent=ch;wd.append(l)});frag.append(wd)})
+  n.replaceWith(frag)}}
+ walk(h1)
+ const letters=[...h1.querySelectorAll('.l')]
+ letters.forEach((l,i)=>{l.style.setProperty('--wg',200);setTimeout(()=>l.style.setProperty('--wg',800),400+i*35);setTimeout(()=>l.style.setProperty('--wg',500),900+i*35)})
+}
+;(()=>{
+ const hero=document.querySelector('.hero');let raf
+ hero.addEventListener('pointermove',e=>{const letters=[...document.querySelectorAll('#intro .l')];if(!letters.length)return;cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>letters.forEach(l=>{const r=l.getBoundingClientRect(),d=Math.hypot(r.left+r.width/2-e.clientX,r.top+r.height/2-e.clientY);l.style.setProperty('--wg',Math.round(300+600*Math.max(0,1-d/320)))}))})
+ hero.addEventListener('pointerleave',()=>document.querySelectorAll('#intro .l').forEach(l=>l.style.setProperty('--wg',500)))
+ const set=setLang;setLang=l=>{set(l);kinetic();if(window.pixelLayout)pixelLayout()}
+ kinetic()
+})()
 // remember the project filter in the link (?work=web), as in the library
 all('.tabs button').forEach(b=>b.addEventListener('click',()=>{if(!location.protocol.startsWith('http'))return;const u=new URL(location.href);if(b.dataset.filter==='all')u.searchParams.delete('work');else u.searchParams.set('work',b.dataset.filter);history.replaceState(null,'',u)}))
 const askedWork=new URLSearchParams(location.search).get('work');if(askedWork)all('.tabs button').find(b=>b.dataset.filter===askedWork)?.click()
