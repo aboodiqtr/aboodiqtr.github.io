@@ -1,0 +1,52 @@
+// Builds the website's pages from the files in design/.
+//
+// design/portfolio.template.html and design/404.template.html hold the pages, with
+// placeholders that are filled in here so each page ends up as one self-contained file:
+//   /*@@FONT@@*/         Geist (Latin text)
+//   /*@@THEME@@*/        design/theme.css, the Chroma colour tokens
+//   /*@@ARABIC_FONT@@*/  IBM Plex Sans Arabic (Arabic text)
+//   @@IMG:name@@         design/projects/name.webp
+//   @@FILE:cv@@          design/Abdulrahman_Sharaf_CV.docx
+//
+// To change what the page says, edit design/portfolio.template.html (English in the
+// HTML, Arabic in the data-ar attributes next to it), then run `npm run export`.
+import { readFileSync } from "node:fs";
+
+const DESIGN = new URL("../../design/", import.meta.url);
+
+const read = (path: string) => readFileSync(new URL(path, DESIGN));
+const dataUri = (path: string, mime: string) => `data:${mime};base64,${read(path).toString("base64")}`;
+
+const FILES: Record<string, [path: string, mime: string]> = {
+  cv: ["Abdulrahman_Sharaf_CV.docx", "application/vnd.openxmlformats-officedocument.wordprocessingml.document"],
+};
+
+function fonts(): { latin: string; arabic: string } {
+  const latin =
+    `/* Geist. ${read("fonts/OFL-Geist.txt").toString("utf8").split("\n")[0]} Licensed under the SIL Open Font License 1.1 */\n` +
+    `@font-face{font-family:Geist;src:url(${dataUri("fonts/geist.woff2", "font/woff2")}) format("woff2");font-weight:100 900;font-display:swap}`;
+  const arabic =
+    "/* IBM Plex Sans Arabic, Copyright 2019 IBM Corp. Licensed under the SIL Open Font License 1.1 */\n" +
+    [400, 500, 600]
+      .map((w) => `@font-face{font-family:"Plex Arabic";src:url(${dataUri(`fonts/plex-arabic-${w}.woff2`, "font/woff2")}) format("woff2");font-weight:${w};font-display:swap}`)
+      .join("\n");
+  return { latin, arabic };
+}
+
+export function buildPage(template: "portfolio" | "404"): string {
+  const { latin, arabic } = fonts();
+  const html = read(`${template}.template.html`)
+    .toString("utf8")
+    .replace("/*@@FONT@@*/", () => latin)
+    .replace("/*@@THEME@@*/", () => read("theme.css").toString("utf8"))
+    .replace("/*@@ARABIC_FONT@@*/", () => arabic)
+    .replace(/@@IMG:([\w-]+)@@/g, (_, name: string) => dataUri(`projects/${name}.webp`, "image/webp"))
+    .replace(/@@FILE:(\w+)@@/g, (_, key: string) => {
+      const file = FILES[key];
+      if (!file) throw new Error(`Unknown file placeholder @@FILE:${key}@@`);
+      return dataUri(...file);
+    });
+  const missing = html.match(/@@[\w:-]+@@|\/\*@@\w+@@\*\//g);
+  if (missing) throw new Error(`Unfilled placeholders in ${template}.template.html: ${missing.join(", ")}`);
+  return html;
+}

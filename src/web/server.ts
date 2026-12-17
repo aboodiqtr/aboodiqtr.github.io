@@ -1,9 +1,9 @@
-// Tiny web server: serves the portfolio page and the contact-form API. No extra dependencies.
+// Tiny web server: serves the portfolio page (built from design/) and the contact-form API. No extra dependencies.
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
 import { createBusinessLayer } from "../container.js";
 import { DomainError, NotFoundError, RateLimitError, ValidationError } from "../errors/index.js";
 import { seedExample } from "../seed.js";
-import { renderNotFound, renderPage } from "./render.js";
+import { buildPage } from "./portfolio.js";
 
 const PORT = Number(process.env.PORT ?? 3000);
 
@@ -14,6 +14,10 @@ const app = createBusinessLayer({
   },
 });
 await seedExample(app);
+
+// The pages are static: build them once at start-up.
+const homePage = buildPage("portfolio");
+const notFoundPage = buildPage("404");
 
 function send(res: ServerResponse, status: number, body: string, type = "text/html; charset=utf-8") {
   res.writeHead(status, { "Content-Type": type, "X-Content-Type-Options": "nosniff" });
@@ -45,10 +49,7 @@ function errorStatus(e: unknown): [number, unknown] {
 const server = createServer(async (req, res) => {
   const url = new URL(req.url ?? "/", "http://localhost");
   try {
-    if (req.method === "GET" && url.pathname === "/") {
-      const overview = await app.portfolio.getOverview(4);
-      return send(res, 200, renderPage(overview, await app.projects.listPublished()));
-    }
+    if (req.method === "GET" && (url.pathname === "/" || url.pathname === "/index.html")) return send(res, 200, homePage);
     if (req.method === "GET" && url.pathname === "/api/portfolio") return json(res, 200, await app.portfolio.getOverview());
     if (req.method === "GET" && url.pathname.startsWith("/api/projects/"))
       return json(res, 200, await app.projects.getPublishedBySlug(decodeURIComponent(url.pathname.slice(14))));
@@ -58,7 +59,7 @@ const server = createServer(async (req, res) => {
     }
     if (req.method === "GET" && url.pathname === "/health") return json(res, 200, { ok: true });
     if (req.method === "GET" && !url.pathname.startsWith("/api/"))
-      return send(res, 404, renderNotFound((await app.portfolio.getOverview()).profile));
+      return send(res, 404, notFoundPage);
     return json(res, 404, { error: "Not found" });
   } catch (e) {
     const [status, body] = errorStatus(e);

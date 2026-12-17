@@ -12,6 +12,8 @@ src/
   services/      The business rules
   container.ts   createBusinessLayer(): wires it all together
   seed.ts        Example content (replace with your real info)
+  web/           The website: server.ts (local server + API), export.ts (static site), portfolio.ts (builds the pages)
+design/          The website's design (Chroma theme): page templates, theme.css, fonts, project screenshots, CV
 tests/           17 tests covering the rules below
 ```
 
@@ -49,11 +51,18 @@ npm install
 npm start          # builds, then opens the site at http://localhost:3000
 ```
 
-The page is rendered from the business layer (`src/web/render.ts`), and the contact form posts to `/api/contact`, which runs `ContactService` (validation, spam check, rate limit). New messages are printed in the terminal.
+The page uses the Chroma theme and comes in English and Arabic (button in the header, or add `?lang=ar` to the link). It is built from the files in `design/`:
 
-Other endpoints: `GET /api/portfolio`, `GET /api/projects/:slug`, `GET /health`.
+- `design/portfolio.template.html`: the home page. English text is in the HTML, and the Arabic text is in the `data-ar` attribute next to it.
+- `design/404.template.html`: the "page not found" page.
+- `design/theme.css`: the Chroma colours (light and dark).
+- `design/fonts/`, `design/projects/` (screenshots and logos, WebP) and the CV.
 
-`npm run export` writes a static `site/index.html` you can host anywhere (GitHub Pages, Netlify). In the static version the contact form falls back to your email.
+`src/web/portfolio.ts` puts the fonts, theme, images and CV inside each page, so every page is one file with no other requests.
+
+When run with `npm start`, the server also has the contact API: `POST /api/contact` runs `ContactService` (validation, spam check, rate limit) and prints new messages in the terminal. Other endpoints: `GET /api/portfolio`, `GET /api/projects/:slug`, `GET /health`.
+
+`npm run export` writes the static `site/index.html` and `site/404.html`. Every push to `main` runs the tests, exports and deploys `site/` to GitHub Pages. On the static site the contact form opens the visitor's email app with the message filled in.
 
 ## Commands
 
