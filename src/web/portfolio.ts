@@ -6,7 +6,6 @@
 //   /*@@THEME@@*/        design/theme.css, the Chroma colour tokens
 //   /*@@ARABIC_FONT@@*/  IBM Plex Sans Arabic (Arabic text)
 //   @@IMG:name@@         design/projects/name.webp
-//   @@FILE:cv@@          design/Abdulrahman_Sharaf_CV.docx
 //
 // To change what the page says, edit design/portfolio.template.html (English in the
 // HTML, Arabic in the data-ar attributes next to it), then run `npm run export`.
@@ -16,10 +15,6 @@ const DESIGN = new URL("../../design/", import.meta.url);
 
 const read = (path: string) => readFileSync(new URL(path, DESIGN));
 const dataUri = (path: string, mime: string) => `data:${mime};base64,${read(path).toString("base64")}`;
-
-const FILES: Record<string, [path: string, mime: string]> = {
-  cv: ["Abdulrahman_Sharaf_CV.docx", "application/vnd.openxmlformats-officedocument.wordprocessingml.document"],
-};
 
 function fonts(): { latin: string; arabic: string } {
   const latin =
@@ -40,12 +35,7 @@ export function buildPage(template: "portfolio" | "404"): string {
     .replace("/*@@FONT@@*/", () => latin)
     .replace("/*@@THEME@@*/", () => read("theme.css").toString("utf8"))
     .replace("/*@@ARABIC_FONT@@*/", () => arabic)
-    .replace(/@@IMG:([\w-]+)@@/g, (_, name: string) => dataUri(`projects/${name}.webp`, "image/webp"))
-    .replace(/@@FILE:(\w+)@@/g, (_, key: string) => {
-      const file = FILES[key];
-      if (!file) throw new Error(`Unknown file placeholder @@FILE:${key}@@`);
-      return dataUri(...file);
-    });
+    .replace(/@@IMG:([\w-]+)@@/g, (_, name: string) => dataUri(`projects/${name}.webp`, "image/webp"));
   const missing = html.match(/@@[\w:-]+@@|\/\*@@\w+@@\*\//g);
   if (missing) throw new Error(`Unfilled placeholders in ${template}.template.html: ${missing.join(", ")}`);
   return html;
