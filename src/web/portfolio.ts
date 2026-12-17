@@ -9,6 +9,7 @@
 //
 // To change what the page says, edit design/portfolio.template.html (English in the
 // HTML, Arabic in the data-ar attributes next to it), then run `npm run export`.
+import { execSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 
 const DESIGN = new URL("../../design/", import.meta.url);
@@ -28,6 +29,13 @@ function fonts(): { latin: string; arabic: string } {
   return { latin, arabic };
 }
 
+// The commit being deployed, shown in the footer (GitHub Actions sets GITHUB_SHA).
+const build = (() => {
+  let sha = process.env.GITHUB_SHA ?? "";
+  if (!sha) try { sha = execSync("git rev-parse HEAD", { encoding: "utf8" }).trim(); } catch { sha = "local"; }
+  return { sha, date: new Date().toISOString().slice(0, 10) };
+})();
+
 export function buildPage(template: "portfolio" | "404"): string {
   const { latin, arabic } = fonts();
   const html = read(`${template}.template.html`)
@@ -35,7 +43,10 @@ export function buildPage(template: "portfolio" | "404"): string {
     .replace("/*@@FONT@@*/", () => latin)
     .replace("/*@@THEME@@*/", () => read("theme.css").toString("utf8"))
     .replace("/*@@ARABIC_FONT@@*/", () => arabic)
-    .replace(/@@IMG:([\w-]+)@@/g, (_, name: string) => dataUri(`projects/${name}.webp`, "image/webp"));
+    .replace(/@@IMG:([\w-]+)@@/g, (_, name: string) => dataUri(`projects/${name}.webp`, "image/webp"))
+    .replace(/@@BUILD_SHA@@/g, () => build.sha)
+    .replace(/@@BUILD_SHORT@@/g, () => build.sha.slice(0, 7))
+    .replace(/@@BUILD_DATE@@/g, () => build.date);
   const missing = html.match(/@@[\w:-]+@@|\/\*@@\w+@@\*\//g);
   if (missing) throw new Error(`Unfilled placeholders in ${template}.template.html: ${missing.join(", ")}`);
   return html;

@@ -218,6 +218,25 @@ html[lang=ar] .hero h1{font-size:clamp(38px,5.4vw,72px);line-height:1.25}
 .head{border-bottom:1px solid var(--border);padding-bottom:18px}
 @media(min-width:900px){.skills{grid-template-columns:repeat(3,1fr)}.skills>.panel:first-child,.skills>.panel:nth-child(4){grid-column:span 2}}
 @media(max-width:900px){.hero{min-height:auto;padding-top:40px}.pixel-slot{min-height:300px;order:-1}}
+/* developer touches: terminal line, command palette, build stamp */
+.term{direction:ltr;text-align:left;font:13.5px/1.5 var(--mono);color:var(--muted);margin-top:22px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.term .path{color:#7ee2a8}.term .git{color:var(--accent)}.term #cmd{color:var(--text)}
+.term i{width:8px;height:1.1em;background:var(--focus-ring);animation:blink 1s steps(1) infinite}
+html[dir=rtl] .term{justify-content:flex-end}
+.featured.alt>.art{order:2}.featured.alt>div:last-child{padding:12px 0 12px 16px}
+#palette{padding:0;border:1px solid var(--border);border-radius:20px;background:var(--surface);color:var(--text);width:min(620px,92vw);margin-top:12vh;box-shadow:0 30px 80px -30px color-mix(in srgb,var(--gray-950) 60%,transparent)}
+#palette::backdrop{background:color-mix(in srgb,var(--gray-950) 45%,transparent);backdrop-filter:blur(4px)}
+#palette[open]{animation:rise .3s var(--ease)}
+.pal-in{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--border);font:15px var(--mono)}
+.pal-in span{color:var(--focus-ring);font-weight:700}.pal-in input{flex:1;border:0;background:none;color:var(--text);font:inherit;outline:none;min-height:auto;padding:0;box-shadow:none}
+#pal-list{list-style:none;margin:0;padding:8px;max-height:min(50vh,380px);overflow:auto}
+#pal-list li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border-radius:12px;cursor:pointer}
+#pal-list li[aria-selected=true]{background:var(--primary-subtle);color:var(--on-primary-subtle)}
+#pal-list li small{color:var(--muted);font:12px var(--mono)}
+.pal-foot{margin:0;padding:10px 16px;border-top:1px solid var(--border);font-size:12.5px}
+kbd{font:11.5px var(--mono);padding:2px 6px;border:1px solid var(--border);border-bottom-width:2px;border-radius:6px;background:var(--background);color:var(--text)}
+.build{font-size:13px}.build a{font-family:var(--mono);color:var(--focus-ring)}
+@media(max-width:720px){#palette-open{display:none}.featured.alt>.art{order:0}.featured.alt>div:last-child{padding:4px 8px 8px}}
 @keyframes pulse{70%{box-shadow:0 0 0 8px transparent}100%{box-shadow:0 0 0 0 transparent}}
 
 @media(max-width:900px){
@@ -251,6 +270,7 @@ html[lang=ar] .hero h1{font-size:clamp(38px,5.4vw,72px);line-height:1.25}
  <a class="logo" href="#top" aria-label="Abdulrahman Sharaf Addin, home" data-ar-aria-label="عبدالرحمن شرف الدين، الصفحة الرئيسية"><svg class="mark" viewBox="0 0 16 16" aria-hidden="true"><path class="m1" d="M0 4h4v4h2v2.5h4V13h3v3H0Z"/><path class="m2" d="M16 12h-4V8h-2V5.5H6V3H3V0h13Z"/><path class="m3" d="M7 7h2v2H7Z"/></svg><span data-ar="عبدالرحمن شرف الدين">Abdulrahman Sharaf Addin</span></a>
  <nav class="primary" aria-label="Main" data-ar-aria-label="القائمة الرئيسية"><a href="#work" data-ar="المشاريع">Projects</a><a href="#skills" data-ar="المهارات">Skills</a><a href="#education" data-ar="التعليم">Education</a><a href="#contact" data-ar="تواصل">Contact</a></nav>
  <div class="actions">
+  <button class="icon" id="palette-open" aria-label="Open the command palette (Ctrl+K)" data-ar-aria-label="افتح لوحة الأوامر (Ctrl+K)" title="Ctrl + K"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 4 4-4 4M12 17h7"/></svg></button>
   <button id="lang" lang="ar" aria-label="عرض الصفحة بالعربية">عربي</button>
   <button class="icon" id="theme" aria-label="Switch to dark mode">
    <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
@@ -262,7 +282,7 @@ html[lang=ar] .hero h1{font-size:clamp(38px,5.4vw,72px);line-height:1.25}
 </div>
 
 <main id="main">
-<section class="hero" data-theme="dark" aria-labelledby="intro">
+<section class="hero" aria-labelledby="intro">
  <div>
   <span class="status"><i aria-hidden="true"></i><span data-ar="متاح للتدريب والعمل الحر">Open to internships and freelance work</span></span>
   <h1 id="intro" data-ar="أبني <em>تطبيقات عملية</em> تحل مشكلات حقيقية.">I build <em>practical apps</em> that solve real problems.</h1>
@@ -281,6 +301,7 @@ html[lang=ar] .hero h1{font-size:clamp(38px,5.4vw,72px);line-height:1.25}
    <a href="https://wa.me/97450955099" target="_blank" rel="noopener" aria-label="WhatsApp" data-ar-aria-label="واتساب"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.47-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.27-.2-.57-.35m-5.42 7.4h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89a11.82 11.82 0 0 0-3.48-8.41z"/></svg></a>
    <a href="mailto:abdulrahman.sharafaddin1@gmail.com" aria-label="Email" data-ar-aria-label="البريد الإلكتروني"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m22 7-10 6L2 7"/></svg></a>
   </div>
+  <p class="term" aria-hidden="true"><span class="path">~/abdulrahman</span> <span class="git">(main)</span> $ <span id="cmd">git push origin main</span><i></i></p>
  </div>
  <div class="pixel-slot" aria-hidden="true"></div>
  <canvas id="field" aria-hidden="true"></canvas>
@@ -295,7 +316,7 @@ html[lang=ar] .hero h1{font-size:clamp(38px,5.4vw,72px);line-height:1.25}
 <section id="work" aria-labelledby="work-title">
  <div class="head reveal">
   <div><span class="eyebrow" data-ar="المشاريع">Projects</span><h2 id="work-title" data-ar="أعمال بنيتُها">Things I've built</h2></div>
-  <div class="tabs" role="group" aria-label="Filter projects" data-ar-aria-label="تصفية المشاريع"><span id="slider"></span><button aria-pressed="true" data-filter="all" data-ar="الكل">All</button><button aria-pressed="false" data-filter="web" data-ar="ويب">Web</button><button aria-pressed="false" data-filter="mobile" data-ar="جوال">Mobile</button><button aria-pressed="false" data-filter="ai" data-ar="ذكاء اصطناعي">AI</button></div>
+  <div class="tabs" role="group" aria-label="Filter projects" data-ar-aria-label="تصفية المشاريع"><span id="slider"></span><button aria-pressed="true" data-filter="all" data-ar="الكل">All</button><button aria-pressed="false" data-filter="web" data-ar="ويب">Web</button><button aria-pressed="false" data-filter="mobile" data-ar="جوال">Mobile</button><button aria-pressed="false" data-filter="ai" data-ar="ذكاء اصطناعي">AI</button><button aria-pressed="false" data-filter="design" data-ar="تصميم">Design</button></div>
  </div>
  <div class="grid">
   <article class="featured" data-kind="web" data-theme="dark" data-ink>
@@ -307,6 +328,17 @@ html[lang=ar] .hero h1{font-size:clamp(38px,5.4vw,72px);line-height:1.25}
     <p data-ar="نظام متكامل لنقاط البيع والمخزون والمحاسبة لشركة مستحضرات تجميل في الدوحة، مع متجرها الإلكتروني. يسجّل محرك القيد المزدوج قيدًا محاسبيًا لكل عملية بيع ومصروف، ويُنتج دفتر الأستاذ وميزان المراجعة وقائمة الدخل والميزانية العمومية. ويدعم أيضًا مسح الباركود وطباعة الملصقات، وتنبيهات المخزون، والبيع الآجل للعملاء، والدفع عبر Moyasar وPayTabs وMyFatoorah، والصلاحيات حسب الدور، بواجهة عربية وإنجليزية.">Full-stack POS, inventory and accounting system for a cosmetics business in Doha, plus its online store. A double-entry engine posts a journal entry for every sale and expense and produces the ledger, trial balance, income statement and balance sheet. It also handles barcode scanning and label printing, stock alerts, customer credit, Moyasar, PayTabs and MyFatoorah payments, and role-based access, with a bilingual Arabic/English interface.</p>
     <div class="tags"><span class="tag">Node.js</span><span class="tag">Express</span><span class="tag">PostgreSQL</span><span class="tag">Supabase</span><span class="tag">JWT</span><span class="tag">Docker</span><span class="tag">Sentry</span></div>
     <div class="links"><a href="https://cosmaline-qa.pages.dev"><span data-ar="زيارة المتجر">Visit the store</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+   </div>
+  </article>
+  <article class="featured alt" data-kind="web design">
+   <div class="art"><span class="label" data-ar="نظام تصميم · مباشر">Design system · Live</span>
+    <div class="browser"><div class="chrome"><span></span><span></span><span></span><em>aboodiqtr.github.io/motion</em></div><img src="@@IMG:as-design-ui-motion@@" alt="AS Design UI Motion Library: the AS logo built from pixels next to the headline Motion, in one colour" data-ar-alt="مكتبة الحركة في AS Design UI: شعار AS مبني من البكسلات بجانب عنوان Motion, in one colour" loading="lazy"></div>
+   </div>
+   <div>
+    <div class="title"><img src="@@IMG:as-design-ui-logo@@" alt="" width="40" height="40"><h3 data-ar="AS Design UI<small>نظام تصميم واستوديو ثيمات وإضافة Figma</small>">AS Design UI<small>Design system, theme studio &amp; Figma plugin</small></h3></div>
+    <p data-ar="نظام تصميم يحوّل لونًا واحدًا للعلامة إلى ثيم فاتح وداكن متكامل. مولّد ألوان بنظام OKLCH يبني درجات العلامة واللون المكمّل والرمادي، وإضافة لـ Figma تكتبها كمتغيرات وتبني نماذج مواقع تفاعلية، ومكتبة حركة فيها 19 موشن أصليًا. وهذا الموقع مبني به.">A design system that turns one brand colour into complete light and dark themes. An OKLCH palette generator builds the brand, accent and gray scales; a Figma plugin writes them as variables and generates interactive website prototypes; and the Motion Library adds 19 original motion presets. This portfolio is built with it.</p>
+    <div class="tags"><span class="tag">JavaScript</span><span class="tag">Figma Plugin API</span><span class="tag">OKLCH</span><span class="tag">CSS</span><span class="tag">Design tokens</span><span class="tag">View Transitions</span></div>
+    <div class="links"><a href="/motion/"><span data-ar="افتح مكتبة الحركة">Open the Motion Library</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a><a href="https://aboodiqtr.github.io/AS-Design-UI-Preview/"><span data-ar="جرّب الثيم">Try the theme</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a><a href="https://github.com/aboodiqtr/AS-Design-UI"><span data-ar="الشيفرة المصدرية">Source code</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
    </div>
   </article>
   <article data-kind="mobile">
@@ -397,7 +429,8 @@ html[lang=ar] .hero h1{font-size:clamp(38px,5.4vw,72px);line-height:1.25}
 </section>
 </main>
 
-<div class="foot"><footer class="flex"><span>© <span id="year">2026</span> <span data-ar="عبدالرحمن شرف الدين">Abdulrahman Sharaf Addin</span></span><nav aria-label="Footer" data-ar-aria-label="روابط التذييل"><a href="https://github.com/aboodiqtr">GitHub</a><a href="https://www.linkedin.com/in/abdulrahman-yahya-mohammed-s-35b268214">LinkedIn</a><a href="https://wa.me/97450955099" target="_blank" rel="noopener" data-ar="واتساب">WhatsApp</a><a href="#top" data-ar="العودة للأعلى ↑">Back to top ↑</a></nav></footer></div>
+<div class="foot"><footer class="flex"><span>© <span id="year">2026</span> <span data-ar="عبدالرحمن شرف الدين">Abdulrahman Sharaf Addin</span></span><span class="build"><span data-ar="بُني بـ TypeScript · النشر من">Built with TypeScript · deployed from</span> <a href="https://github.com/aboodiqtr/aboodiqtr.github.io/commit/@@BUILD_SHA@@">@@BUILD_SHORT@@</a> · <time>@@BUILD_DATE@@</time></span><nav aria-label="Footer" data-ar-aria-label="روابط التذييل"><a href="https://github.com/aboodiqtr">GitHub</a><a href="https://www.linkedin.com/in/abdulrahman-yahya-mohammed-s-35b268214">LinkedIn</a><a href="https://wa.me/97450955099" target="_blank" rel="noopener" data-ar="واتساب">WhatsApp</a><a href="#top" data-ar="العودة للأعلى ↑">Back to top ↑</a></nav></footer></div>
+<dialog id="palette" aria-label="Command palette" data-ar-aria-label="لوحة الأوامر"><div class="pal"><div class="pal-in"><span aria-hidden="true">&gt;</span><input id="pal-q" type="text" autocomplete="off" spellcheck="false" placeholder="Type a command or search…" data-ar-placeholder="اكتب أمرًا أو ابحث…" aria-label="Command" data-ar-aria-label="الأمر" aria-controls="pal-list"><kbd>Esc</kbd></div><ul id="pal-list" role="listbox"></ul><p class="pal-foot"><kbd>↑</kbd><kbd>↓</kbd> <span data-ar="للتنقل">to move</span> · <kbd>Enter</kbd> <span data-ar="للتنفيذ">to run</span> · <kbd>Ctrl</kbd>+<kbd>K</kbd> <span data-ar="للفتح">to open</span></p></div></dialog>
 <div role="status" id="toast" hidden></div>
 
 <script>
@@ -470,9 +503,15 @@ all('.tabs button').forEach(b=>{const run=b.onclick;b.onclick=()=>vt(run)})
  const ctx=cv.getContext('2d'),A=new Path2D('M0 4h4v4h2v2.5h4V13h3v3H0Z'),B=new Path2D('M16 12h-4V8h-2V5.5H6V3H3V0h13Z'),C=new Path2D('M7 7h2v2H7Z')
  let w,h,cell,dots=[],logo=[],col={},pointer={x:-999,y:-999,t:-1e9},ripples=[],t0=performance.now(),running=false,visible=true
  const hex=v=>v.trim().replace('#',''),mix=(a,b,k)=>{const pa=a.match(/\w\w/g).map(x=>parseInt(x,16)),pb=b.match(/\w\w/g).map(x=>parseInt(x,16));return 'rgb('+pa.map((v,i)=>Math.round(v+(pb[i]-v)*k)).join(',')+')'}
- function colors(){const cs=getComputedStyle(hero),g=k=>hex(cs.getPropertyValue(k));col={bg:'#'+g('--background'),dot:g('--gray-800'),glow:g('--brand-300'),a:'#5b63ff',b:'#'+g('--text'),c:'#3d8bff'}}
+ function colors(){const cs=getComputedStyle(hero),g=k=>hex(cs.getPropertyValue(k)),dk=root.dataset.theme==='dark'
+  return {bg:g('--background'),dot:g(dk?'--gray-800':'--gray-200'),glow:g(dk?'--brand-300':'--brand-400'),a:dk?'5b63ff':'1016da',b:g('--text'),c:dk?'3d8bff':'005aff'}}
+ let prev=null,wave=null
+ // when the mode changes, the new colours flood out from the mode button, pixel by pixel
+ window.pixelMode=()=>{const next=colors();if(reduce||!w){col=next;start();return}
+  const b=$('theme').getBoundingClientRect(),r=hero.getBoundingClientRect()
+  prev=col;col=next;wave={x:b.left+b.width/2-r.left,y:b.top+b.height/2-r.top,t:performance.now()};start()}
  function layout(){
-  colors();const r=hero.getBoundingClientRect(),dpr=Math.min(2,devicePixelRatio||1);w=r.width;h=r.height
+  col=colors();const r=hero.getBoundingClientRect(),dpr=Math.min(2,devicePixelRatio||1);w=r.width;h=r.height
   cv.width=w*dpr;cv.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)
   cell=w<700?12:16;dots=[];logo=[]
   for(let y=cell/2;y<h;y+=cell)for(let x=cell/2;x<w;x+=cell)dots.push({x,y})
@@ -488,21 +527,27 @@ all('.tabs button').forEach(b=>{const run=b.onclick;b.onclick=()=>vt(run)})
  }
  const ease=x=>1+2.2*Math.pow(x-1,3)+1.2*Math.pow(x-1,2)
  function frame(now){
-  ctx.fillStyle=col.bg;ctx.fillRect(0,0,w,h)
-  const since=now-pointer.t,active=since<1600,el=now-t0;ripples=ripples.filter(r=>now-r.t<1400);let busy=active||ripples.length>0
+  let R=Infinity
+  if(wave){R=Math.max(0,now-wave.t)*1.25;if(R>Math.hypot(w,h)+120)wave=null}
+  if(wave){ctx.fillStyle='#'+prev.bg;ctx.fillRect(0,0,w,h);ctx.fillStyle='#'+col.bg;ctx.beginPath();ctx.arc(wave.x,wave.y,R,0,Math.PI*2);ctx.fill()}else{ctx.fillStyle='#'+col.bg;ctx.fillRect(0,0,w,h)}
+  const pick=(x,y)=>{if(!wave)return [col,0];const d=Math.hypot(x-wave.x,y-wave.y);return d<R?[col,Math.max(0,1-(R-d)/90)]:[prev,0]}
+  const since=now-pointer.t,active=since<1600,el=now-t0;ripples=ripples.filter(r=>now-r.t<1400);let busy=active||ripples.length>0||!!wave
   for(const d of dots){
    let k=active?Math.max(0,1-Math.hypot(d.x-pointer.x,d.y-pointer.y)/170)*(1-since/1600):0
    for(const r of ripples){const rad=(now-r.t)*.55,dd=Math.abs(Math.hypot(d.x-r.x,d.y-r.y)-rad);if(dd<26)k=Math.max(k,(1-dd/26)*(1-(now-r.t)/1400))}
-   const s=2+k*(cell*.62);ctx.fillStyle=k>.02?mix(col.dot,col.glow,Math.min(1,k*1.4)):'#'+col.dot;ctx.fillRect(d.x-s/2,d.y-s/2,s,s)
+   const [c0,front]=pick(d.x,d.y),kk=Math.max(k,front*.85),s=2+kk*(cell*.62)
+   ctx.fillStyle=kk>.02?mix(c0.dot,c0.glow,Math.min(1,kk*1.4)):'#'+c0.dot;ctx.fillRect(d.x-s/2,d.y-s/2,s,s)
   }
   for(const c of logo){
    const q=reduce?1:Math.min(1,Math.max(0,(el-c.delay)/900));if(q<1)busy=true
    const e=reduce?1:ease(q);let x=c.sx+(c.tx-c.sx)*e,y=c.sy+(c.ty-c.sy)*e
    if(active&&!reduce){const dx=x-pointer.x,dy=y-pointer.y,dd=Math.hypot(dx,dy),k=Math.max(0,1-dd/120)*(1-since/1600);x+=dx/(dd||1)*k*14;y+=dy/(dd||1)*k*14}
-   const s=c.size*Math.min(1,q*1.6);ctx.globalAlpha=Math.min(1,q*2);ctx.fillStyle=col[c.part];ctx.fillRect(x-s/2,y-s/2,s,s);ctx.globalAlpha=1
+   const [c1,f1]=pick(x,y),s=c.size*Math.min(1,q*1.6)*(1+f1*.4)
+   ctx.globalAlpha=Math.min(1,q*2);ctx.fillStyle='#'+c1[c.part];ctx.fillRect(x-s/2,y-s/2,s,s);ctx.globalAlpha=1
   }
   if(busy&&visible&&!reduce)requestAnimationFrame(frame);else running=false
  }
+
  function start(){if(!w||running)return;running=true;requestAnimationFrame(frame)}
  if(!reduce){
   hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();pointer={x:e.clientX-r.left,y:e.clientY-r.top,t:performance.now()};start()})
@@ -532,8 +577,52 @@ function kinetic(){
  hero.addEventListener('pointermove',e=>{const letters=[...document.querySelectorAll('#intro .l')];if(!letters.length)return;cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>letters.forEach(l=>{const r=l.getBoundingClientRect(),d=Math.hypot(r.left+r.width/2-e.clientX,r.top+r.height/2-e.clientY);l.style.setProperty('--wg',Math.round(300+600*Math.max(0,1-d/320)))}))})
  hero.addEventListener('pointerleave',()=>document.querySelectorAll('#intro .l').forEach(l=>l.style.setProperty('--wg',500)))
  const set=setLang;setLang=l=>{set(l);kinetic();if(window.pixelLayout)pixelLayout()}
+ const st=setTheme;setTheme=m=>{st(m);if(window.pixelMode)pixelMode()}
  kinetic()
 })()
+
+// ---------- developer touches ----------
+// terminal line in the hero: cycles through commands from the stack
+;(()=>{
+ const el=$('cmd');if(!el||reduce)return
+ const cmds=['git push origin main','flutter run -d chrome','npm run build','dotnet ef database update','docker compose up -d','supabase db push']
+ let i=0
+ const type=(t,n=0)=>{el.textContent=t.slice(0,n);if(n<t.length)return setTimeout(()=>type(t,n+1),45+Math.random()*40);setTimeout(erase,2400)}
+ const erase=()=>{const t=el.textContent;if(t.length){el.textContent=t.slice(0,-1);return setTimeout(erase,22)}i=(i+1)%cmds.length;setTimeout(()=>type(cmds[i]),300)}
+ setTimeout(erase,2600)
+})()
+
+// command palette: Ctrl/⌘ + K or "/"
+;(()=>{
+ const dlg=$('palette'),q=$('pal-q'),list=$('pal-list');if(!dlg)return
+ const go=id=>()=>document.getElementById(id).scrollIntoView({behavior:reduce?'auto':'smooth'})
+ const C=()=>[
+  ['Go to projects','الانتقال إلى المشاريع','#work',go('work')],['Go to skills','الانتقال إلى المهارات','#skills',go('skills')],['Go to education','الانتقال إلى التعليم','#education',go('education')],['Go to contact','الانتقال إلى التواصل','#contact',go('contact')],
+  [root.dataset.theme==='dark'?'Switch to light mode':'Switch to dark mode',root.dataset.theme==='dark'?'التبديل إلى الوضع الفاتح':'التبديل إلى الوضع الداكن','theme',()=>$('theme').click()],
+  ['Read in Arabic','عرض الصفحة بالإنجليزية','lang',()=>$('lang').click()],
+  ['Copy email address','نسخ البريد الإلكتروني','email',()=>$('copy-mail').click()],
+  ['Message on WhatsApp','المراسلة على واتساب','whatsapp',()=>window.open('https://wa.me/'+WHATSAPP,'_blank','noopener')],
+  ['Open the Motion Library','فتح مكتبة الحركة','/motion',()=>location.href='/motion/'],
+  ['Open GitHub profile','فتح حساب GitHub','github',()=>window.open('https://github.com/aboodiqtr','_blank','noopener')],
+  ['View this site\u2019s source','عرض شيفرة هذا الموقع','source',()=>window.open('https://github.com/aboodiqtr/aboodiqtr.github.io','_blank','noopener')]]
+ let items=[],sel=0
+ function render(){const t=q.value.trim().toLowerCase();items=C().filter(c=>!t||(c[0]+' '+c[1]+' '+c[2]).toLowerCase().includes(t));sel=Math.min(sel,Math.max(0,items.length-1))
+  list.innerHTML='';items.forEach((c,i)=>{const li=document.createElement('li');li.setAttribute('role','option');li.id='pal-'+i;li.setAttribute('aria-selected',String(i===sel));li.innerHTML='<span></span><small></small>';li.firstChild.textContent=lang==='ar'?c[1]:c[0];li.lastChild.textContent=c[2];li.onmouseenter=()=>{sel=i;mark()};li.onclick=()=>run(i);list.append(li)})
+  q.setAttribute('aria-activedescendant',items.length?'pal-'+sel:'')}
+ const mark=()=>[...list.children].forEach((li,i)=>li.setAttribute('aria-selected',String(i===sel)))
+ function run(i){const c=items[i];if(!c)return;dlg.close();setTimeout(c[3],60)}
+ function open(){if(dlg.open)return;q.value='';sel=0;render();dlg.showModal();q.focus()}
+ $('palette-open').onclick=open
+ addEventListener('keydown',e=>{const typing=/input|textarea/i.test(document.activeElement.tagName)
+  if((e.key==='k'||e.key==='K')&&(e.ctrlKey||e.metaKey)||(e.key==='/'&&!typing)){e.preventDefault();open()}})
+ q.addEventListener('input',()=>{sel=0;render()})
+ q.addEventListener('keydown',e=>{if(e.key==='ArrowDown'){e.preventDefault();sel=(sel+1)%items.length;mark();list.children[sel]?.scrollIntoView({block:'nearest'})}else if(e.key==='ArrowUp'){e.preventDefault();sel=(sel-1+items.length)%items.length;mark();list.children[sel]?.scrollIntoView({block:'nearest'})}else if(e.key==='Enter'){e.preventDefault();run(sel)}})
+ dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()})
+})()
+
+// a hello for developers who open the console
+console.log('%c\u2580\u2580\u2588\u2588\u2588\u2588\n  \u2588\u2588\u2588\u2588\n\u2588\u2588 \u2580\u2588\u2588\n\u2588\u2588\u2588\u2584\u2584 \u2588', 'color:#1016da;font:bold 14px monospace')
+console.log('%cHi fellow developer \ud83d\udc4b%c\nThis site is built with AS Design UI and TypeScript.\nSource: https://github.com/aboodiqtr/aboodiqtr.github.io\nTip: press / or Ctrl+K for the command palette.','font:600 14px system-ui','font:13px system-ui;color:#666')
 // remember the project filter in the link (?work=web), as in the library
 all('.tabs button').forEach(b=>b.addEventListener('click',()=>{if(!location.protocol.startsWith('http'))return;const u=new URL(location.href);if(b.dataset.filter==='all')u.searchParams.delete('work');else u.searchParams.set('work',b.dataset.filter);history.replaceState(null,'',u)}))
 const askedWork=new URLSearchParams(location.search).get('work');if(askedWork)all('.tabs button').find(b=>b.dataset.filter===askedWork)?.click()
