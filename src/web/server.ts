@@ -1,4 +1,5 @@
 // Tiny web server: serves the portfolio page (built from design/) and the contact-form API. No extra dependencies.
+import { readFileSync } from "node:fs";
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
 import { createBusinessLayer } from "../container.js";
 import { DomainError, NotFoundError, RateLimitError, ValidationError } from "../errors/index.js";
@@ -18,6 +19,7 @@ await seedExample(app);
 // The pages are static: build them once at start-up.
 const homePage = buildPage("portfolio");
 const notFoundPage = buildPage("404");
+const motionPage = readFileSync(new URL("../../design/motion/index.html", import.meta.url), "utf8");
 
 function send(res: ServerResponse, status: number, body: string, type = "text/html; charset=utf-8") {
   res.writeHead(status, { "Content-Type": type, "X-Content-Type-Options": "nosniff" });
@@ -50,6 +52,7 @@ const server = createServer(async (req, res) => {
   const url = new URL(req.url ?? "/", "http://localhost");
   try {
     if (req.method === "GET" && (url.pathname === "/" || url.pathname === "/index.html")) return send(res, 200, homePage);
+    if (req.method === "GET" && (url.pathname === "/motion" || url.pathname === "/motion/")) return send(res, 200, motionPage);
     if (req.method === "GET" && url.pathname === "/api/portfolio") return json(res, 200, await app.portfolio.getOverview());
     if (req.method === "GET" && url.pathname.startsWith("/api/projects/"))
       return json(res, 200, await app.projects.getPublishedBySlug(decodeURIComponent(url.pathname.slice(14))));
