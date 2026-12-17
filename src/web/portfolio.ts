@@ -3,7 +3,7 @@
 // design/portfolio.template.html and design/404.template.html hold the pages, with
 // placeholders that are filled in here so each page ends up as one self-contained file:
 //   /*@@FONT@@*/         Geist (Latin text)
-//   /*@@THEME@@*/        design/theme.css, the Chroma colour tokens
+//   /*@@THEME@@*/        design/theme.css, the AS Design UI colour tokens
 //   /*@@ARABIC_FONT@@*/  IBM Plex Sans Arabic (Arabic text)
 //   @@IMG:name@@         design/projects/name.webp
 //
