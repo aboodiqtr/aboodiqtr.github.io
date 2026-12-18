@@ -103,7 +103,8 @@ article .art{margin-bottom:18px;display:grid;place-items:center}
 .title small{display:block;color:var(--muted);font-size:14px;font-weight:400;letter-spacing:0}
 article>p{margin:0 8px}
 article .tags{margin:16px 8px 8px}article .links{margin:auto 8px 6px;padding-top:16px;display:flex;flex-wrap:wrap;gap:18px;font-size:15px;font-weight:550}
-article .links a{display:inline-flex;align-items:center;gap:6px;color:var(--focus-ring)}article .links a:hover{text-decoration:underline;text-underline-offset:4px}article .links svg{width:16px;height:16px}
+article .links a{display:inline-flex;align-items:center;gap:6px;color:var(--focus-ring)}article .links a:hover{text-decoration:underline;text-underline-offset:4px}
+.links .mcp-copy{display:inline-flex;align-items:center;gap:6px;color:var(--focus-ring);background:none;border:0;padding:0;font:inherit;cursor:pointer}.links .mcp-copy:hover{text-decoration:underline;text-underline-offset:4px}.links .mcp-copy svg{width:16px;height:16px}article .links svg{width:16px;height:16px}
 article .links .private{color:var(--muted);font-weight:450;display:inline-flex;align-items:center;gap:6px}
 article.featured{grid-column:1/-1;display:grid;grid-template-columns:1.3fr 1fr;gap:28px;align-items:center}
 article.featured .art{margin:0;aspect-ratio:1.45}article.featured>div:last-child{padding:12px 16px 12px 0}article.featured h3{font-size:30px}
@@ -302,7 +303,7 @@ html[dir=rtl] .as-switch:after{left:auto;right:4px}html[dir=rtl] .as-switch[aria
 .socials a{width:44px;height:44px}
 @media(max-width:520px){
  .tabs{width:100%;flex-wrap:nowrap}.tabs button{flex:1;padding:10px 2px;white-space:nowrap;min-height:44px}
- .logo,.links a{min-height:44px}.links a{display:inline-flex;align-items:center}
+ .logo,.links a,.links .mcp-copy{min-height:44px}.links a{display:inline-flex;align-items:center}
  .hero .actions{flex-wrap:wrap}.hero .actions .btn,#contact .btn.wa{width:100%}
  footer nav{gap:12px}footer nav a{display:flex;align-items:center;min-height:44px}
 }
@@ -386,7 +387,7 @@ html[dir=rtl] .as-switch:after{left:auto;right:4px}html[dir=rtl] .as-switch[aria
     <div class="title"><img src="@@IMG:as-design-ui-logo@@" alt="" width="40" height="40"><h3 data-ar="AS Design UI<small>نظام تصميم واستوديو ثيمات وإضافة Figma</small>">AS Design UI<small>Design system, theme studio &amp; Figma plugin</small></h3></div>
     <p data-ar="نظام تصميم يحوّل لونًا واحدًا للعلامة إلى ثيم فاتح وداكن متكامل. مولّد ألوان بنظام OKLCH يبني درجات العلامة واللون المكمّل والرمادي، وإضافة لـ Figma تكتبها كمتغيرات وتبني نماذج مواقع تفاعلية، ومكتبة حركة فيها 21 موشن أصليًا. وهذا الموقع مبني به.">A design system that turns one brand colour into complete light and dark themes. An OKLCH palette generator builds the brand, accent and gray scales; a Figma plugin writes them as variables and generates interactive website prototypes; and the Motion Library adds 21 original motion presets. This portfolio is built with it.</p>
     <div class="tags"><span class="tag">JavaScript</span><span class="tag">Figma Plugin API</span><span class="tag">OKLCH</span><span class="tag">CSS</span><span class="tag">Design tokens</span><span class="tag">View Transitions</span></div>
-    <div class="links"><a href="/motion/"><span data-ar="افتح مكتبة الحركة">Open the Motion Library</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a><a href="https://aboodiqtr.github.io/AS-Design-UI-Preview/"><span data-ar="جرّب الثيم">Try the theme</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a><a href="https://github.com/aboodiqtr/AS-Design-UI"><span data-ar="الشيفرة المصدرية">Source code</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+    <div class="links"><a href="/motion/"><span data-ar="افتح مكتبة الحركة">Open the Motion Library</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a><a href="https://aboodiqtr.github.io/AS-Design-UI-Preview/"><span data-ar="جرّب الثيم">Try the theme</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a><a href="https://github.com/aboodiqtr/AS-Design-UI"><span data-ar="الشيفرة المصدرية">Source code</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a><button type="button" class="mcp-copy" id="copy-mcp" title="https://as-design-ui-mcp.3boodi-y7ia.workers.dev/mcp"><span data-ar="انسخ رابط خادم MCP">Copy the MCP server link</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button></div>
    </div>
   </article>
   <article data-kind="mobile">
@@ -563,9 +564,9 @@ all(&#x27;.as-plans&#x27;).forEach(box=&gt;{
 <script>
 const $=id=>document.getElementById(id),all=q=>[...document.querySelectorAll(q)],root=document.documentElement
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches
-const EMAIL='abdulrahman.sharafaddin1@gmail.com',WHATSAPP='97450955099'
-const T={en:{title:'Abdulrahman Sharaf Addin · Software Developer',copied:'Email copied to clipboard',opening:'Opening your email app…',subject:'Hello from your portfolio, ',waHello:'Hi Abdulrahman, I found you through your portfolio.',waOpening:'Opening WhatsApp…',dark:'Switch to dark mode',light:'Switch to light mode',other:'عربي',otherLang:'ar',otherLabel:'عرض الصفحة بالعربية'},
- ar:{title:'عبدالرحمن شرف الدين · مطوّر برمجيات',copied:'تم نسخ البريد الإلكتروني',opening:'جارٍ فتح تطبيق البريد…',subject:'مرحبًا من موقعك، ',waHello:'مرحبًا عبدالرحمن، وصلتُ إليك من موقعك.',waOpening:'جارٍ فتح واتساب…',dark:'التبديل إلى الوضع الداكن',light:'التبديل إلى الوضع الفاتح',other:'English',otherLang:'en',otherLabel:'View this page in English'}}
+const EMAIL='abdulrahman.sharafaddin1@gmail.com',WHATSAPP='97450955099',MCP='https://as-design-ui-mcp.3boodi-y7ia.workers.dev/mcp'
+const T={en:{title:'Abdulrahman Sharaf Addin · Software Developer',copied:'Email copied to clipboard',mcp:'MCP server link copied. Add it to your AI assistant as a custom connector.',opening:'Opening your email app…',subject:'Hello from your portfolio, ',waHello:'Hi Abdulrahman, I found you through your portfolio.',waOpening:'Opening WhatsApp…',dark:'Switch to dark mode',light:'Switch to light mode',other:'عربي',otherLang:'ar',otherLabel:'عرض الصفحة بالعربية'},
+ ar:{title:'عبدالرحمن شرف الدين · مطوّر برمجيات',copied:'تم نسخ البريد الإلكتروني',mcp:'تم نسخ رابط خادم MCP. أضفه إلى مساعد الذكاء الاصطناعي كموصل مخصص.',opening:'جارٍ فتح تطبيق البريد…',subject:'مرحبًا من موقعك، ',waHello:'مرحبًا عبدالرحمن، وصلتُ إليك من موقعك.',waOpening:'جارٍ فتح واتساب…',dark:'التبديل إلى الوضع الداكن',light:'التبديل إلى الوضع الفاتح',other:'English',otherLang:'en',otherLabel:'View this page in English'}}
 let lang='en'
 const t=k=>T[lang][k]
 let timer
@@ -730,6 +731,7 @@ function kinetic(){
   ['Copy email address','نسخ البريد الإلكتروني','email',()=>$('copy-mail').click()],
   ['Message on WhatsApp','المراسلة على واتساب','whatsapp',()=>window.open('https://wa.me/'+WHATSAPP,'_blank','noopener')],
   ['Open the Motion Library','فتح مكتبة الحركة','/motion',()=>location.href='/motion/'],
+  ['Copy the AS Design UI MCP server link','نسخ رابط خادم MCP','mcp',()=>$('copy-mcp').click()],
   ['Open GitHub profile','فتح حساب GitHub','github',()=>window.open('https://github.com/aboodiqtr','_blank','noopener')],
   ['View this site\u2019s source','عرض شيفرة هذا الموقع','source',()=>window.open('https://github.com/aboodiqtr/aboodiqtr.github.io','_blank','noopener')]]
  let items=[],sel=0
@@ -799,6 +801,7 @@ all('main section[id]').forEach(s=>spy.observe(s))
 
 // contact
 $('copy-mail').onclick=async()=>{try{await navigator.clipboard.writeText(EMAIL);toast(t('copied'))}catch{toast(EMAIL)}}
+$('copy-mcp').onclick=async()=>{try{await navigator.clipboard.writeText(MCP);toast(t('mcp'))}catch{toast(MCP)}}
 $('form').onsubmit=e=>{e.preventDefault();const d=new FormData(e.target);const body=d.get('message')+'\n\n— '+d.get('name')+' ('+d.get('email')+')';location.href='mailto:'+EMAIL+'?subject='+encodeURIComponent(t('subject')+d.get('name'))+'&body='+encodeURIComponent(body);toast(t('opening'))}
 $('wa-send').onclick=()=>{const f=$('form'),n=f.elements.name,m=f.elements.message;if(!n.reportValidity()||!m.reportValidity())return;const text=t('waHello')+'\n\n'+m.value.trim()+'\n\n— '+n.value.trim();window.open('https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(text),'_blank','noopener');toast(t('waOpening'))}
 $('year').textContent=new Date().getFullYear()
