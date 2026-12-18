@@ -20,7 +20,11 @@ const dataUri = (path: string, mime: string) => `data:${mime};base64,${read(path
 function fonts(): { latin: string; arabic: string } {
   const latin =
     `/* Geist. ${read("fonts/OFL-Geist.txt").toString("utf8").split("\n")[0]} Licensed under the SIL Open Font License 1.1 */\n` +
-    `@font-face{font-family:Geist;src:url(${dataUri("fonts/geist.woff2", "font/woff2")}) format("woff2");font-weight:100 900;font-display:swap}`;
+    `@font-face{font-family:Geist;src:url(${dataUri("fonts/geist.woff2", "font/woff2")}) format("woff2");font-weight:100 900;font-display:swap}\n` +
+    `/* Syne. ${read("fonts/OFL-Syne.txt").toString("utf8").split("\n")[0]} Licensed under the SIL Open Font License 1.1 */\n` +
+    `@font-face{font-family:Syne;src:url(${dataUri("fonts/syne.woff2", "font/woff2")}) format("woff2");font-weight:400 800;font-display:swap}\n` +
+    `/* JetBrains Mono. ${read("fonts/OFL-JetBrains-Mono.txt").toString("utf8").split("\n")[0]} Licensed under the SIL Open Font License 1.1 */\n` +
+    `@font-face{font-family:"JetBrains Mono";src:url(${dataUri("fonts/jetbrainsmono.woff2", "font/woff2")}) format("woff2");font-weight:400 700;font-display:swap}`;
   const arabic =
     "/* IBM Plex Sans Arabic, Copyright 2019 IBM Corp. Licensed under the SIL Open Font License 1.1 */\n" +
     [400, 500, 600]

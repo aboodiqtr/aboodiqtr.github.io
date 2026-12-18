@@ -237,6 +237,53 @@ html[dir=rtl] .term{justify-content:flex-end}
 kbd{font:11.5px var(--mono);padding:2px 6px;border:1px solid var(--border);border-bottom-width:2px;border-radius:6px;background:var(--background);color:var(--text)}
 .build{font-size:13px}.build a{font-family:var(--mono);color:var(--focus-ring)}
 @media(max-width:720px){#palette-open{display:none}.featured.alt>.art{order:0}.featured.alt>div:last-child{padding:4px 8px 8px}}
+/* type: Syne for display and UI, Geist for reading, JetBrains Mono for code */
+:root{--mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;--display:Syne,Geist,"Plex Arabic",system-ui,sans-serif}
+h1,h2,h3,h4,.logo,nav,.btn,button,.eyebrow,.stats strong,summary strong,.lang strong,.tabs button,#lang{font-family:var(--display)}
+h1,h2{font-weight:600;letter-spacing:-.035em}html[lang=ar] h1,html[lang=ar] h2,html[lang=ar] h3,html[lang=ar] h4,html[lang=ar] .logo,html[lang=ar] nav,html[lang=ar] .btn,html[lang=ar] button{font-family:"Plex Arabic",Syne,system-ui,sans-serif}
+.hero h1{letter-spacing:-.04em;line-height:1.02}.kin .l{font-variation-settings:'wght' var(--wg,600)}
+/* code tree */
+.as-code{display:grid;grid-template-columns:minmax(190px,250px) 1fr;width:100%;border:1px solid var(--border);border-radius:24px;overflow:hidden;background:var(--surface);direction:ltr;text-align:left}
+.as-tree{position:relative;padding:12px 8px;border-right:1px solid var(--border);background:var(--background);font:13.5px var(--mono)}
+.as-tree ul{list-style:none;margin:0;padding:0}.as-tree ul ul{padding-left:14px;border-left:1px dashed var(--border);margin-left:11px}
+.as-tree .kids{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s var(--ease)}.as-tree .kids>ul{overflow:hidden}.as-tree li[aria-expanded=true]>.kids{grid-template-rows:1fr}
+.as-tree button{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:8px;width:100%;padding:6px 8px;border-radius:8px;cursor:pointer;color:var(--muted);position:relative;z-index:1;font:inherit}
+.as-tree button:hover,.as-tree [aria-selected=true]>button{color:var(--text)}.as-tree button:focus-visible{outline:2px solid var(--focus-ring)}
+.as-tree .chev{width:10px;transition:transform .35s var(--ease-back);display:inline-block;text-align:center}.as-tree li[aria-expanded=true]>button .chev{transform:rotate(90deg)}
+/* pixel icons from the AS mark: folders are the stair step, files a notched square */
+.as-tree .ic{width:13px;height:13px;flex:none;background:var(--primary);clip-path:polygon(0 25%,25% 25%,25% 50%,40% 50%,40% 66%,60% 66%,60% 82%,82% 82%,82% 100%,0 100%)}
+.as-tree .file .ic{background:var(--accent);clip-path:polygon(0 0,70% 0,100% 30%,100% 100%,0 100%)}
+.as-tree .bar{position:absolute;left:8px;right:8px;height:var(--h,30px);top:0;border-radius:8px;background:var(--primary-subtle);transform:translateY(var(--y,0));transition:transform .45s var(--ease-back),height .3s;pointer-events:none;box-shadow:inset 3px 0 0 var(--primary)}
+.as-code-view{position:relative;min-width:0;background:#0d0d12;color:#e6e6ec}
+.as-code-view .tab{display:flex;align-items:center;gap:8px;padding:10px 14px;font:12px var(--mono);color:#9a99a6;border-bottom:1px solid #ffffff1a}.as-code-view .tab i{color:var(--accent);font-style:normal}
+.as-code-view .gh{margin-left:auto;color:#c9c8f5;font-family:var(--display)}
+.as-code-view pre{margin:0;padding:18px;font:13px/1.7 var(--mono);overflow:auto;min-height:300px;max-height:420px;white-space:pre}
+.as-code-view pre[hidden]{display:none}.as-code-view pre.in{animation:rise .45s var(--ease)}
+.as-code-view .k{color:#c9a2ff}.as-code-view .s{color:#9fe0b0}.as-code-view .c{color:#6e6d7a}.as-code-view .n{color:#f8c77a}
+/* services */
+.as-plans{text-align:center}
+.as-plans .billing{display:inline-flex;align-items:center;gap:12px;padding:8px 14px;border:1px solid var(--border);border-radius:100px;background:var(--surface);font-size:14px;color:var(--muted);margin-bottom:28px;font-family:var(--display)}
+.as-plans .billing .on{color:var(--text);font-weight:600}
+.as-switch{position:relative;width:56px;height:32px;min-height:0;border-radius:100px;border:0;padding:0;background:var(--border);cursor:pointer;transition:background .35s var(--ease)}
+.as-switch:after{content:"";position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:100px;background:var(--surface);box-shadow:0 2px 6px #0003;transition:transform .45s var(--ease-back)}
+.as-switch[aria-checked=true]{background:var(--primary)}.as-switch[aria-checked=true]:after{transform:translateX(24px)}
+html[dir=rtl] .as-switch:after{left:auto;right:4px}html[dir=rtl] .as-switch[aria-checked=true]:after{transform:translateX(-24px)}
+.as-plans .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:stretch}
+.as-plans .plan{position:relative;display:flex;flex-direction:column;gap:14px;text-align:start;padding:26px;border-radius:24px;border:1px solid var(--border);background:var(--surface);color:var(--text);transition:transform .45s var(--ease-back),box-shadow .45s var(--ease)}
+.as-plans .plan:hover{transform:translateY(-4px);box-shadow:0 22px 44px -26px #000}
+.as-plans .plan.featured{border-color:transparent;transform:scale(1.03)}.as-plans .plan.featured:hover{transform:scale(1.03) translateY(-4px)}
+.as-plans .pmark{position:absolute;top:22px;inset-inline-end:22px;width:28px;height:28px}
+.as-plans .plan h4{margin:0;font-size:21px}.as-plans .plan p{margin:0;font-size:14px}
+.as-plans .price{display:flex;align-items:baseline;gap:8px}.as-plans .price small{font-size:14px;color:var(--muted)}
+.as-plans .pick{text-align:center;padding:12px;border-radius:100px;border:1px solid var(--border);font-weight:600;font-family:var(--display);transition:background .2s,border-color .2s}
+.as-plans .pick:hover{border-color:var(--focus-ring);background:var(--primary-subtle)}.as-plans .featured .pick{background:var(--primary);color:var(--on-primary);border-color:transparent}
+.as-plans ul{list-style:none;margin:0;padding:14px 0 0;border-top:1px solid var(--border);display:grid;gap:9px;font-size:14px;color:var(--muted)}
+.as-plans li{display:flex;gap:10px;align-items:center}.as-plans li:before{content:"";width:8px;height:8px;flex:none;background:var(--accent)}
+.as-roll{display:inline-flex;font:700 54px/1 var(--display);letter-spacing:-.04em;direction:ltr}
+.as-roll .dg{display:inline-block;height:1em;overflow:hidden;transition:width .5s var(--ease)}.as-roll .dg span{display:flex;flex-direction:column;align-items:flex-start;transition:transform .7s var(--ease-back);transition-delay:calc(var(--i,0)*70ms)}.as-roll .dg span i{font-style:normal;height:1em;line-height:1em;display:block}
+#code .head,#services .head{align-items:end}#code .head .lead,#services .head .lead{max-width:44ch;margin:0}
+@media(max-width:820px){.as-code{grid-template-columns:1fr}.as-tree{border-right:0;border-bottom:1px solid var(--border)}.as-plans .plans{grid-template-columns:1fr}.as-plans .plan.featured{transform:none}}
+@media(prefers-reduced-motion:reduce){.as-tree .kids,.as-tree .bar,.as-roll .dg span,.as-plans .plan,.as-switch:after{transition:none!important}.as-code-view pre.in{animation:none}}
 @keyframes pulse{70%{box-shadow:0 0 0 8px transparent}100%{box-shadow:0 0 0 0 transparent}}
 
 @media(max-width:900px){
@@ -268,7 +315,7 @@ kbd{font:11.5px var(--mono);padding:2px 6px;border:1px solid var(--border);borde
 <div class="top" id="topbar">
 <header class="flex">
  <a class="logo" href="#top" aria-label="Abdulrahman Sharaf Addin, home" data-ar-aria-label="عبدالرحمن شرف الدين، الصفحة الرئيسية"><svg class="mark" viewBox="0 0 16 16" aria-hidden="true"><path class="m1" d="M0 4h4v4h2v2.5h4V13h3v3H0Z"/><path class="m2" d="M16 12h-4V8h-2V5.5H6V3H3V0h13Z"/><path class="m3" d="M7 7h2v2H7Z"/></svg><span data-ar="عبدالرحمن شرف الدين">Abdulrahman Sharaf Addin</span></a>
- <nav class="primary" aria-label="Main" data-ar-aria-label="القائمة الرئيسية"><a href="#work" data-ar="المشاريع">Projects</a><a href="#skills" data-ar="المهارات">Skills</a><a href="#education" data-ar="التعليم">Education</a><a href="#contact" data-ar="تواصل">Contact</a></nav>
+ <nav class="primary" aria-label="Main" data-ar-aria-label="القائمة الرئيسية"><a href="#work" data-ar="المشاريع">Projects</a><a href="#code" data-ar="الكود">Code</a><a href="#skills" data-ar="المهارات">Skills</a><a href="#education" data-ar="التعليم">Education</a><a href="#contact" data-ar="تواصل">Contact</a></nav>
  <div class="actions">
   <button class="icon" id="palette-open" aria-label="Open the command palette (Ctrl+K)" data-ar-aria-label="افتح لوحة الأوامر (Ctrl+K)" title="Ctrl + K"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 4 4-4 4M12 17h7"/></svg></button>
   <button id="lang" lang="ar" aria-label="عرض الصفحة بالعربية">عربي</button>
@@ -369,6 +416,81 @@ kbd{font:11.5px var(--mono);padding:2px 6px;border:1px solid var(--border);borde
  </div>
 </section>
 
+<section id="code" aria-labelledby="code-title">
+ <div class="head reveal"><div><span class="eyebrow" data-ar="الكود">Code</span><h2 id="code-title" data-ar="اقرأ الكود">Read the code</h2></div><p class="lead" data-ar="مقتطفات حقيقية من مستودعاتي العامة. افتح المجلدات واختر ملفًا.">Real excerpts from my public repositories. Open a folder and pick a file.</p></div>
+ <div class="as-code"><nav class="as-tree" aria-label="Files" data-ar-aria-label="الملفات"><ul><li aria-expanded="true"><button><b class="chev">›</b><i class="ic"></i>iTrack</button><div class="kids"><ul><li aria-expanded="true"><button><b class="chev">›</b><i class="ic"></i>server</button><div class="kids"><ul><li class="file" data-file="itrack-srv" aria-selected="true"><button><b class="chev"></b><i class="ic"></i>server.js</button></li></ul></div></li><li aria-expanded="true"><button><b class="chev">›</b><i class="ic"></i>habit-tracker/src</button><div class="kids"><ul><li class="file" data-file="itrack-app"><button><b class="chev"></b><i class="ic"></i>App.jsx</button></li></ul></div></li></ul></div></li><li aria-expanded="false"><button><b class="chev">›</b><i class="ic"></i>AS-Design-UI</button><div class="kids"><ul><li class="file" data-file="asd-pal"><button><b class="chev"></b><i class="ic"></i>palette.js</button></li><li aria-expanded="true"><button><b class="chev">›</b><i class="ic"></i>motion</button><div class="kids"><ul><li class="file" data-file="asd-roll"><button><b class="chev"></b><i class="ic"></i>as-motion.js</button></li></ul></div></li></ul></div></li><li aria-expanded="false"><button><b class="chev">›</b><i class="ic"></i>aboodiqtr.github.io</button><div class="kids"><ul><li aria-expanded="true"><button><b class="chev">›</b><i class="ic"></i>src/services</button><div class="kids"><ul><li class="file" data-file="site-contact"><button><b class="chev"></b><i class="ic"></i>ContactService.ts</button></li></ul></div></li></ul></div></li></ul></nav><div class="as-code-view"><div class="tab"><i aria-hidden="true">●</i><span></span><a class="gh" href="#" target="_blank" rel="noopener" data-ar="افتح على GitHub ↗">Open on GitHub ↗</a></div><pre data-file="itrack-srv" data-href="https://github.com/aboodiqtr/Smart-Habit-Tracker-Discipline-System/blob/main/server/server.js#L134-L155" data-path="iTrack/server/server.js">app.patch(&quot;/api/habits/:id/action&quot;, authMiddleware, async (req, res) =&gt; {
+  const { type } = req.body;
+  if (![&#x27;resisted&#x27;, &#x27;spent&#x27;, &#x27;did&#x27;, &#x27;didnt&#x27;].includes(type)) return res.status(400).json({ error: &quot;Invalid type&quot; });
+
+  const [rows] = await db.query(&quot;SELECT * FROM habits WHERE id = ? AND user_id = ?&quot;, [req.params.id, req.user.id]);
+  if (!rows.length) return res.status(404).json({ error: &quot;Not found&quot; });
+  const habit = rows[0];
+
+  const today = todayStr();
+  const lastDate = habit.last_action_date ? new Date(habit.last_action_date).toISOString().split(&#x27;T&#x27;)[0] : null;
+  if (lastDate === today) return res.status(400).json({ error: &quot;Already acted today&quot; });
+
+  const isPositive = type === &#x27;resisted&#x27; || type === &#x27;did&#x27;;
+  const newStreak   = isPositive ? habit.streak + 1 : 0;
+  const newProgress = isPositive ? Math.min(100, habit.progress + 20) : Math.max(0, habit.progress - 5);
+  const savedAmount = type === &#x27;resisted&#x27; ? Number(habit.reward || 0) : 0;
+
+  await db.query(
+    &quot;UPDATE habits SET streak = ?, progress = ?, last_action_date = ?, action_type = ? WHERE id = ?&quot;,
+    [newStreak, newProgress, today, type, habit.id]
+  );
+</pre><pre data-file="itrack-app" data-href="https://github.com/aboodiqtr/Smart-Habit-Tracker-Discipline-System/blob/main/habit-tracker/src/App.jsx#L271-L285" data-path="iTrack/habit-tracker/src/App.jsx" hidden>  async function handleHabitAction(habitId, type) {
+    try {
+      const res = await api(`/habits/${habitId}/action`, { method:&quot;PATCH&quot;, body:{ type } });
+      const saved = parseFloat(res.savedAmount) || 0;
+      setHabits(prev =&gt; prev.map(h =&gt;
+        h.id === habitId
+          ? { ...h, actedToday:true, action_type:type, streak:res.newStreak, progress:res.newProgress, reward: h.reward }
+          : h
+      ));
+      if (type === &#x27;resisted&#x27; &amp;&amp; saved &gt; 0) {
+        setUser(u =&gt; ({ ...u, savings: (parseFloat(u.savings) || 0) + saved }));
+      }
+      setShowRating(true);
+    } catch(e) { console.error(&quot;Action error:&quot;, e); }
+  }</pre><pre data-file="asd-pal" data-href="https://github.com/aboodiqtr/AS-Design-UI/blob/main/palette.js#L18-L29" data-path="AS-Design-UI/palette.js" hidden>function generatePalette(hex){
+ if(!/^#[a-f\d]{6}$/i.test(hex))throw Error(&#x27;Expected #RRGGBB&#x27;)
+ let [r,g,b]=rgb(hex)
+ let l=Math.cbrt(.4122214708*r+.5363325363*g+.0514459929*b),m=Math.cbrt(.2119034982*r+.6806995451*g+.1073969566*b),s=Math.cbrt(.0883024619*r+.2817188376*g+.6299787005*b)
+ let a=1.9779984951*l-2.428592205*m+.4505937099*s,d=.0259040371*l+.7827717662*m-.808675766*s
+ let C=Math.hypot(a,d),H=C&lt;.00001?4.65:Math.atan2(d,a),power=Math.min(.215,C*(.95+.1*m))
+ const scale=(h,c)=&gt;Object.fromEntries(steps.map((k,i)=&gt;[k,tone(.98-.083*i,c*[.12,.31,.53,.75,.94,1,.94,.8,.62,.43,.26][i],h)]))
+ let brand=scale(H,power),accent=scale(H+.65,Math.max(.084,power)),gray=scale(H,.014)
+ let base={brand:hex,&#x27;on-brand&#x27;:ink(hex)}
+ for(let [name,set] of Object.entries({brand,accent,gray}))for(let k of steps){base[name+&#x27;-&#x27;+k]=set[k];base[&#x27;on-&#x27;+name+&#x27;-&#x27;+k]=ink(set[k])}
+ function mode(dark){
+ let t={background:gray[dark?950:50],surface:dark?gray[900]:tone(.998,.0005,H),text:gray[dark?50:950],muted:gray[dark?300:700],border:gray[dark?700:200],primary:brand[dark?400:600],&#x27;primary-hover&#x27;:brand[dark?300:700],&#x27;primary-pressed&#x27;:brand[dark?200:800],&#x27;primary-subtle&#x27;:brand[dark?800:100],&#x27;focus-ring&#x27;:brand[dark?300:700],selection:accent[dark?700:200],accent:accent[dark?400:600]}</pre><pre data-file="asd-roll" data-href="https://github.com/aboodiqtr/AS-Design-UI/blob/main/motion/as-motion.js#L113-L119" data-path="AS-Design-UI/motion/as-motion.js" hidden>function roll(el,value){
+ const text=String(value);el.setAttribute(&#x27;aria-label&#x27;,(el.dataset.prefix||&#x27;&#x27;)+text)
+ if(el.children.length!==text.length){el.innerHTML=&#x27;&#x27;;[...text].forEach((_,i)=&gt;{const d=document.createElement(&#x27;span&#x27;);d.className=&#x27;dg&#x27;;d.setAttribute(&#x27;aria-hidden&#x27;,&#x27;true&#x27;);d.innerHTML=&#x27;&lt;span style=&quot;--i:&#x27;+i+&#x27;&quot;&gt;&#x27;+&#x27;0123456789&#x27;.split(&#x27;&#x27;).map(n=&gt;&#x27;&lt;i&gt;&#x27;+n+&#x27;&lt;/i&gt;&#x27;).join(&#x27;&#x27;)+&#x27;&lt;/span&gt;&#x27;;el.append(d)})}
+ ;[...el.children].forEach((d,i)=&gt;d.firstChild.style.transform=&#x27;translateY(&#x27;+(-Number(text[i])*10)+&#x27;%)&#x27;)
+}
+all(&#x27;.as-plans&#x27;).forEach(box=&gt;{
+ const sw=box.querySelector(&#x27;.as-switch&#x27;),labels=all(&#x27;.billing [data-period]&#x27;,box)</pre><pre data-file="site-contact" data-href="https://github.com/aboodiqtr/aboodiqtr.github.io/blob/main/src/services/ContactService.ts#L42-L61" data-path="aboodiqtr.github.io/src/services/ContactService.ts" hidden>  async submit(input: ContactFormInput): Promise&lt;{ id: string }&gt; {
+    const clean = {
+      name: (input.name ?? &quot;&quot;).trim(),
+      email: (input.email ?? &quot;&quot;).trim().toLowerCase(),
+      subject: (input.subject ?? &quot;&quot;).trim() || &quot;New message from your website&quot;,
+      message: (input.message ?? &quot;&quot;).trim(),
+    };
+
+    const v = new Validator()
+      .require(clean.name, &quot;name&quot;)
+      .require(clean.email, &quot;email&quot;)
+      .require(clean.message, &quot;message&quot;)
+      .maxLength(clean.name, 100, &quot;name&quot;)
+      .maxLength(clean.subject, 150, &quot;subject&quot;)
+      .maxLength(clean.message, this.opts.maxMessageLength, &quot;message&quot;);
+    if (clean.email) v.check(isEmail(clean.email), &quot;email is not valid&quot;);
+    if (clean.message) {
+      v.check(clean.message.length &gt;= this.opts.minMessageLength, `message must be at least ${this.opts.minMessageLength} characters`);
+    }
+    if (v.issues.length) throw new ValidationError(v.issues);</pre></div></div>
+</section>
 <section id="skills" aria-labelledby="skills-title">
  <div class="head reveal"><div><span class="eyebrow" data-ar="المهارات">Skills</span><h2 id="skills-title" data-ar="أدوات أعمل بها">What I work with</h2><p class="lead" data-ar="تطوير ويب متكامل وتطبيقات جوال متعددة المنصات، من تصميم قاعدة البيانات إلى الواجهة التي يلمسها المستخدم.">Full-stack web and cross-platform mobile development, from database design to the interface people tap on.</p></div></div>
  <div class="skills reveal">
@@ -410,6 +532,10 @@ kbd{font:11.5px var(--mono);padding:2px 6px;border:1px solid var(--border);borde
  </div>
 </section>
 
+<section id="services" aria-labelledby="svc-title">
+ <div class="head reveal"><div><span class="eyebrow" data-ar="العمل معي">Work with me</span><h2 id="svc-title" data-ar="ماذا أبني لك">What I can build for you</h2></div><p class="lead" data-ar="المدد تقريبية وتتغير حسب المشروع. أخبرني بفكرتك على واتساب.">Timelines are typical and depend on the project. Tell me your idea on WhatsApp.</p></div>
+ <div class="as-plans"><div class="billing"><span data-period="first" data-ar="نسخة أولى">First version</span><button class="as-switch" aria-checked="false" aria-label="Full product" data-ar-aria-label="منتج كامل"></button><span data-period="full" data-ar="منتج كامل">Full product</span></div><div class="plans"><div class="plan" data-theme="" data-plan-en="Website" data-plan-ar="موقع ويب"><h4 data-ar="موقع ويب">Website</h4><p data-ar="صفحة تعريفية أو بورتفوليو أو موقع شركة">Landing page, portfolio or company site</p><div class="price"><span class="as-roll" data-first="1" data-full="3">1</span><small data-ar="أسابيع تقريبًا">weeks, typically</small></div><a class="pick" href="https://wa.me/97450955099" target="_blank" rel="noopener" data-ar="ابدأ على واتساب">Start on WhatsApp</a><ul><li data-ar="متجاوب مع كل الشاشات">Responsive on every screen</li><li data-ar="بالعربية والإنجليزية">Arabic and English</li><li data-ar="ثيم فاتح وداكن">Light and dark themes</li><li data-ar="سريع ومناسب لمحركات البحث">Fast and search-friendly</li></ul></div><div class="plan featured" data-theme="dark" data-plan-en="Full system" data-plan-ar="نظام متكامل"><svg class="pmark" viewBox="0 0 16 16" aria-hidden="true"><path class="m1" d="M0 4h4v4h2v2.5h4V13h3v3H0Z"/><path class="m2" d="M16 12h-4V8h-2V5.5H6V3H3V0h13Z"/><path class="m3" d="M7 7h2v2H7Z"/></svg><h4 data-ar="نظام متكامل">Full system</h4><p data-ar="لوحة تحكم وواجهة برمجية وقاعدة بيانات، مثل كوزمالين">Web dashboard, API and database, like COSMALINE</p><div class="price"><span class="as-roll" data-first="4" data-full="12">4</span><small data-ar="أسابيع تقريبًا">weeks, typically</small></div><a class="pick" href="https://wa.me/97450955099" target="_blank" rel="noopener" data-ar="ابدأ على واتساب">Start on WhatsApp</a><ul><li data-ar="لوحة تحكم وصلاحيات">Admin dashboard and roles</li><li data-ar="واجهة REST وتصميم قاعدة البيانات">REST API and database design</li><li data-ar="تقارير وتصدير">Reports and exports</li><li data-ar="مدفوعات وربط خدمات">Payments and integrations</li></ul></div><div class="plan" data-theme="" data-plan-en="Mobile app" data-plan-ar="تطبيق جوال"><h4 data-ar="تطبيق جوال">Mobile app</h4><p data-ar="أندرويد وiOS من كود Flutter واحد">Android and iOS from one Flutter code base</p><div class="price"><span class="as-roll" data-first="3" data-full="8">3</span><small data-ar="أسابيع تقريبًا">weeks, typically</small></div><a class="pick" href="https://wa.me/97450955099" target="_blank" rel="noopener" data-ar="ابدأ على واتساب">Start on WhatsApp</a><ul><li data-ar="أندرويد وiOS">Android and iOS</li><li data-ar="يعمل دون اتصال ويتزامن">Works offline, syncs online</li><li data-ar="Firebase أو Supabase">Firebase or Supabase</li><li data-ar="مساعدة في النشر على المتاجر">Store release support</li></ul></div></div></div>
+</section>
 <section id="contact" class="reveal" data-theme="dark" data-ink aria-labelledby="contact-title">
  <div>
   <span class="eyebrow" data-ar="تواصل">Contact</span>
@@ -620,6 +746,38 @@ function kinetic(){
  dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()})
 })()
 
+
+// ---------- code tree: real excerpts; folders open smoothly, a bar slides to the chosen file ----------
+;(()=>{
+ const box=document.querySelector('.as-code');if(!box)return
+ const tree=box.querySelector('.as-tree'),bar=document.createElement('i'),tab=box.querySelector('.tab span'),gh=box.querySelector('.tab .gh')
+ bar.className='bar';tree.prepend(bar)
+ const hl=code=>code.replace(/(\/\/[^\n]*)|('[^'\n]*'|"[^"\n]*"|`[^`]*`)|\b(import|from|export|default|function|const|let|return|type|async|await|new|if|else|throw|this)\b|\b(\d+)\b/g,(m,c,str,k,n)=>c?'<span class="c">'+c+'</span>':str?'<span class="s">'+str+'</span>':k?'<span class="k">'+k+'</span>':'<span class="n">'+n+'</span>')
+ box.querySelectorAll('pre').forEach(pre=>pre.innerHTML=hl(pre.innerHTML))
+ const place=()=>{const sel=tree.querySelector('[aria-selected=true]>button');if(!sel)return;const t=tree.getBoundingClientRect(),r=sel.getBoundingClientRect();bar.style.setProperty('--y',(r.top-t.top)+'px');bar.style.setProperty('--h',r.height+'px')}
+ const show=li=>{tree.querySelectorAll('[aria-selected]').forEach(x=>x.setAttribute('aria-selected','false'));li.setAttribute('aria-selected','true')
+  box.querySelectorAll('pre').forEach(pre=>{const on=pre.dataset.file===li.dataset.file;pre.hidden=!on;if(on){tab.textContent=pre.dataset.path;gh.href=pre.dataset.href;if(!reduce){pre.classList.remove('in');void pre.offsetWidth;pre.classList.add('in')}}});place()}
+ tree.setAttribute('role','tree')
+ tree.querySelectorAll('li').forEach(li=>{li.setAttribute('role','treeitem');const b=li.querySelector(':scope>button')
+  b.addEventListener('click',()=>{if(li.hasAttribute('aria-expanded')){li.setAttribute('aria-expanded',String(li.getAttribute('aria-expanded')!=='true'));const t0=performance.now();const f=()=>{place();if(performance.now()-t0<460)requestAnimationFrame(f)};f()}else show(li)})})
+ show(tree.querySelector('[aria-selected=true]')||tree.querySelector('li[data-file]'));addEventListener('resize',place)
+})()
+
+// ---------- services: the switch rolls each timeline digit by digit; WhatsApp opens with the package named ----------
+;(()=>{
+ const box=document.querySelector('.as-plans');if(!box)return
+ const sw=box.querySelector('.as-switch')
+ function roll(el,value){const t=String(value);el.setAttribute('aria-label',t)
+  if(el.children.length!==t.length){el.innerHTML='';[...t].forEach((_,i)=>{const d=document.createElement('span');d.className='dg';d.setAttribute('aria-hidden','true');d.innerHTML='<span style="--i:'+i+'">'+'0123456789'.split('').map(n=>'<i>'+n+'</i>').join('')+'</span>';el.append(d)})}
+  ;[...el.children].forEach((d,i)=>{const n=Number(t[i]);d.firstChild.style.transform='translateY('+(-n*10)+'%)';d.style.width=d.firstChild.children[n].getBoundingClientRect().width+'px'})}
+ function set(){const full=sw.getAttribute('aria-checked')==='true'
+  box.querySelectorAll('[data-period]').forEach(l=>l.classList.toggle('on',(l.dataset.period==='full')===full))
+  box.querySelectorAll('.as-roll').forEach(r=>roll(r,full?r.dataset.full:r.dataset.first))
+  box.querySelectorAll('.plan').forEach(pl=>{const ar=lang==='ar',name=ar?pl.dataset.planAr:pl.dataset.planEn,ver=ar?(full?'منتج كامل':'نسخة أولى'):(full?'full product':'first version')
+   pl.querySelector('.pick').href='https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(ar?'مرحبًا عبدالرحمن، أريد '+name+' ('+ver+').':'Hi Abdulrahman, I would like a '+name.toLowerCase()+' ('+ver+').')})}
+ sw.addEventListener('click',()=>{sw.setAttribute('aria-checked',String(sw.getAttribute('aria-checked')!=='true'));set()})
+ const s2=setLang;setLang=l=>{s2(l);set()};set()
+})()
 // a hello for developers who open the console
 console.log('%c\u2580\u2580\u2588\u2588\u2588\u2588\n  \u2588\u2588\u2588\u2588\n\u2588\u2588 \u2580\u2588\u2588\n\u2588\u2588\u2588\u2584\u2584 \u2588', 'color:#1016da;font:bold 14px monospace')
 console.log('%cHi fellow developer \ud83d\udc4b%c\nThis site is built with AS Design UI and TypeScript.\nSource: https://github.com/aboodiqtr/aboodiqtr.github.io\nTip: press / or Ctrl+K for the command palette.','font:600 14px system-ui','font:13px system-ui;color:#666')
