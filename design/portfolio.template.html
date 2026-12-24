@@ -12,6 +12,21 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f8f8f9" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0b0b0d" media="(prefers-color-scheme: dark)">
+<script>
+// A refresh starts at the top. Without this, the browser goes back to the last scroll position or to the
+// #section left in the link. Shared links such as /#contact and the back button keep working as usual.
+(()=>{
+ if(performance.getEntriesByType('navigation')[0]?.type!=='reload')return
+ history.scrollRestoration='manual'
+ if(location.hash)history.replaceState(null,'',location.pathname+location.search)
+ let moved=false
+ for(const e of ['wheel','touchstart','keydown','pointerdown'])addEventListener(e,()=>moved=true,{once:true,passive:true})
+ // browsers sometimes restore the position just after load, so hold the top briefly unless the visitor moves
+ const top=()=>{if(!moved&&scrollY)scrollTo({top:0,behavior:'instant'})}
+ addEventListener('scroll',top,{passive:true})
+ addEventListener('load',()=>{top();setTimeout(()=>{top();removeEventListener('scroll',top);history.scrollRestoration='auto'},600)})
+})()
+</script>
 <style>
 /*@@FONT@@*/
 /*@@THEME@@*/
